@@ -1,0 +1,11 @@
+node_modules
+dist
+art/out
+art/codex_logs
+art/refs
+download
+incoming
+__pycache__
+tmp/
+*.log
+.playwright-mcp

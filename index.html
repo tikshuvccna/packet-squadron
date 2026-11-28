@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>טייסת החבילות: אב-טיפוס</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="view"></div>
+  <div id="loading">טוענים את השמיים…</div>
+
+  <div id="hud" hidden>
+    <div id="objective"><small id="obj-title">טיסת הסמכה</small><b id="obj-text"></b></div>
+    <div id="warning" role="alert"></div>
+    <div id="combat" hidden>
+      <div id="foes"></div>
+      <div id="sight" hidden></div>
+      <div id="lead" hidden></div>
+      <div id="lock" hidden><b></b><span></span><em dir="ltr" hidden></em></div>
+      <div id="iff" hidden><small>הרשת שלנו</small><b id="iff-net" dir="ltr"></b></div>
+      <div id="bombmark" hidden></div>
+      <div id="status">
+        <div class="hp"><small>מצב המטוס</small><b id="hp" dir="ltr">100</b><span class="bar"><span id="hp-bar"></span></span></div>
+        <div><small>תותח</small><b id="ammo-gun" dir="ltr">0</b></div>
+        <div><small>טילים</small><b id="ammo-msl" dir="ltr">0</b></div>
+        <div><small>פצצות</small><b id="ammo-bomb" dir="ltr">0</b></div>
+        <div id="st-rkt" hidden><small>רקטות</small><b id="ammo-rkt" dir="ltr">0</b></div>
+        <div id="st-flr" hidden><small>נורים</small><b id="ammo-flr" dir="ltr">0</b></div>
+      </div>
+    </div>
+    <div id="damage"></div>
+    <div id="gatehud" hidden><div id="gate-info"><span id="gate-title">הרשת שלכם</span><b id="gate-net" dir="ltr"></b><span>טבעת <i id="gate-count" dir="ltr"></i></span><span>נכונות <i id="gate-score">0</i></span></div><pre id="gate-table" dir="ltr" hidden></pre><div id="gate-labels"></div></div>
+    <div id="keyhelp" hidden></div>
+    <div id="hint" hidden></div>
+    <div id="toast"></div>
+    <div id="marker"><i></i><em></em><span dir="ltr"></span></div>
+    <div id="tags"></div>
+    <div id="dropmark" hidden></div>
+    <div id="flash"></div>
+    <div id="comms" hidden><img alt=""><div><b></b><span></span></div></div>
+    <canvas id="map" width="180" height="180"></canvas>
+    <div id="dash">
+      <div><b id="speed" dir="ltr">0</b><small>קמ״ש</small></div>
+      <div><b id="alt" dir="ltr">0</b><small>גובה (מ׳)</small></div>
+      <div><b id="thr" dir="ltr">0%</b><small>מצערת</small><span class="bar"><span id="thr-bar"></span></span></div>
+      <div><b id="gear">למטה</b><small>גלגלים</small></div>
+    </div>
+    <div id="buttons">
+      <button data-cmd="pause" aria-label="עצירה">❚❚</button>
+      <button data-cmd="map" id="mapbtn">מפה</button>
+      <button data-cmd="camera">מצלמה</button>
+      <button data-cmd="keys" class="desk">מקשים</button>
+      <button data-cmd="gear">גלגלים</button>
+      <button id="brake">בלם</button>
+    </div>
+    <div id="stick"><div id="knob"></div></div>
+    <div id="triggers" hidden>
+      <button data-weapon="fire">אש</button>
+      <button data-weapon="missile">טיל</button>
+      <button data-weapon="bomb">פצצה</button>
+      <button data-weapon="rocket" hidden>רקטות</button>
+      <button data-weapon="flare" hidden>נורים</button>
+    </div>
+    <div id="lever"><span id="lever-fill"></span><small>מצערת</small></div>
+  </div>
+
+  <div id="menu" hidden>
+    <header id="h-top">
+      <div class="brand"><h1>טייסת החבילות</h1><p class="sub" id="menu-sub"></p></div>
+      <p class="wallet" id="wallet"></p>
+    </header>
+    <section id="h-panel" class="panel" hidden aria-live="polite">
+      <div class="lhead"><h2 id="h-title"></h2><button id="h-back" class="lexit" aria-label="חזרה לאמצע ההאנגר">✕</button></div>
+      <div id="h-body">
+        <div data-panel="plane">
+          <div class="group" id="planes"></div>
+          <p class="check" id="plane-note" hidden></p>
+          <div class="stats" id="plane-stats"></div>
+          <div class="group" id="paints" hidden></div>
+        </div>
+        <div data-panel="rack"><p class="lead">החימוש לכל המטוסים. כל רמה נשארת לתמיד.</p><div class="shop" id="shop-weapon"></div></div>
+        <div data-panel="bench"><p class="lead">המכונאי משדרג את המטוס. כל רמה נשארת לתמיד.</p><div class="shop" id="shop-plane"></div></div>
+        <div data-panel="map">
+          <p class="lead">לאן ממריאים? אזור נפתח כשמסיימים את הפרק שלפניו. אזורי בונוס (★) נפתחים בכוכבי אימון.</p>
+          <p class="check" id="h-stars"></p>
+          <div class="regions" id="h-regions"></div>
+          <button id="map-fly" class="primary"></button>
+        </div>
+        <div data-panel="brief" id="log">
+          <p class="lead">קיצור דרך: כל צעד שכבר נפתח, ישר לתדריך, למשחק או למשימה.</p>
+          <div id="chapters"></div>
+          <div id="campaign"></div>
+          <div class="group" id="levels" hidden>
+            <button data-level="1">קל<small></small></button>
+            <button data-level="2">בינוני<small></small></button>
+            <button data-level="3">קשה<small></small></button>
+          </div>
+          <button id="start" class="shortcut">להמראה</button>
+        </div>
+        <div data-panel="radio">
+          <div class="group" id="assist">
+            <button data-assist="easy">קל (מומלץ)<small>המראה ונחיתה לבד, מצלמה רגועה</small></button>
+            <button data-assist="beginner">רגיל<small>ממריאים ונוחתים בעצמכם</small></button>
+            <button data-assist="pro">טייס<small>שליטה מלאה, גם להתהפך</small></button>
+          </div>
+          <label class="check"><input type="checkbox" id="invert"> חץ למטה מרים את האף (כמו במטוס אמיתי)</label>
+          <label class="check"><input type="checkbox" id="music"> מוזיקה</label>
+          <label class="check"><input type="checkbox" id="low-gfx"> גרפיקה קלה (למחשב איטי)</label>
+          <label class="check"><input type="checkbox" id="open-all"> מצב מורה: כל הצעדים פתוחים</label>
+          <p class="check">המקשים מוצגים בצד המסך בזמן הטיסה (H מסתיר).</p>
+        </div>
+        <div data-panel="photo"><div id="h-album"></div></div>
+      </div>
+    </section>
+    <div id="h-dock">
+      <nav id="stations" aria-label="עמדות ההאנגר">
+        <button data-station="plane" title="מטוס"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2 7 7 4v2l-7-2-1 5 3 2v2l-4-1-4 1v-2l3-2-1-5-7 2v-2l7-4z"/></svg><span>מטוס</span></button>
+        <button data-station="rack" title="חימוש"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h11l3 2-3 2H4zM4 15h11l3 2-3 2H4zM6 7v4M6 15v4"/></svg><span>חימוש</span></button>
+        <button data-station="bench" title="שדרוגים"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4a4 4 0 0 0-4.8 5.3L3 16l3 3 6.7-6.7A4 4 0 0 0 18 7.5l-2.5 2.5-2.5-.5-.5-2.5z"/></svg><span>שדרוגים</span></button>
+        <button data-station="map" title="מפה"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>מפה</span></button>
+        <button data-station="brief" title="תדריכים"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M8 10h8M8 14h8M8 18h5"/></svg><span>תדריכים</span></button>
+        <button data-station="radio" title="קשר"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M7 9l10-6M7 15h4"/><circle cx="16" cy="15" r="2.5"/></svg><span>קשר</span></button>
+        <button data-station="photo" title="אלבום"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg><span>אלבום</span></button>
+      </nav>
+      <button id="fly" class="primary">להמריא<small id="fly-note"></small></button>
+    </div>
+  </div>
+
+  <div id="lesson" class="screen" hidden><div class="panel" id="lesson-panel"></div></div>
+
+  <div id="arcade" class="screen" hidden>
+    <div class="panel" id="arcade-panel">
+      <div class="lhead"><small id="arcade-title"></small>
+        <span>סבב <i id="arcade-count" dir="ltr"></i> · נכונות <i id="arcade-score">0</i></span>
+        <button id="arcade-exit" class="lexit">יציאה</button></div>
+      <div id="arcade-body" class="lbody"></div>
+    </div>
+  </div>
+
+  <div id="result" class="screen" hidden>
+    <div class="panel small">
+      <h2 id="result-title"></h2>
+      <p id="result-text"></p>
+      <button id="result-next" class="primary"></button>
+      <button id="result-stay"></button>
+    </div>
+  </div>
+
+  <div id="pause" class="screen" hidden>
+    <div class="panel small">
+      <h2>עצרנו</h2>
+      <button id="resume" class="primary">להמשיך לטוס</button>
+      <button id="to-base">חזרה למסלול</button>
+      <button id="to-menu">לתפריט</button>
+    </div>
+  </div>
+
+  <div id="worldmap" class="screen" hidden>
+    <div class="panel" id="map-panel">
+      <div class="lhead"><small id="map-title"></small><button id="map-close" class="lexit">חזרה לטיסה</button></div>
+      <p class="wallet" id="map-stats"></p>
+      <div class="mapbody">
+        <canvas id="map-canvas" width="520" height="520"></canvas>
+        <div id="map-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="dialog" class="screen" hidden><div class="panel" id="dialog-panel"></div></div>
+
+  <div id="crash" class="screen soft" hidden><div class="panel small"><h2 id="crash-title"></h2><p>הטייס נחלץ בשלום עם מצנח. חוזרים לבסיס.</p></div></div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

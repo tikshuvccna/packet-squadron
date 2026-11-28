@@ -1,0 +1,59 @@
+{
+ "asset": "plane_fighter",
+ "triangles": 8882,
+ "hidden_triangles": {
+  "Afterburner": 188
+ },
+ "size": [
+  10.774,
+  15.92,
+  4.88
+ ],
+ "min": [
+  -5.387,
+  -7.52,
+  -1.9
+ ],
+ "max": [
+  5.387,
+  8.4,
+  2.98
+ ],
+ "nodes": [
+  "Afterburner",
+  "AileronL",
+  "AileronR",
+  "Body",
+  "Cam_cockpit",
+  "Canopy",
+  "ElevatorL",
+  "ElevatorR",
+  "Exhaust_1",
+  "FlapL",
+  "FlapR",
+  "GearF",
+  "GearL",
+  "GearR",
+  "Gun_1",
+  "Hardpoint_1",
+  "Hardpoint_2",
+  "Hardpoint_3",
+  "Hardpoint_4",
+  "Rudder",
+  "Trail_L",
+  "Trail_R"
+ ],
+ "materials": [
+  "DarkMetal",
+  "Glass",
+  "GlowGreen",
+  "GlowRed",
+  "Helmet",
+  "Metal",
+  "Paint",
+  "Paint2",
+  "Rubber",
+  "Suit"
+ ],
+ "problems": []
+}

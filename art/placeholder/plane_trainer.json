@@ -1,0 +1,53 @@
+{
+ "asset": "plane_trainer",
+ "triangles": 5558,
+ "hidden_triangles": {},
+ "size": [
+  10.5,
+  11.14,
+  3.94
+ ],
+ "min": [
+  -5.25,
+  -5.52,
+  -1.84
+ ],
+ "max": [
+  5.25,
+  5.62,
+  2.1
+ ],
+ "nodes": [
+  "AileronL",
+  "AileronR",
+  "Body",
+  "Cam_cockpit",
+  "Canopy",
+  "ElevatorL",
+  "ElevatorR",
+  "Exhaust_1",
+  "FlapL",
+  "FlapR",
+  "GearF",
+  "GearL",
+  "GearR",
+  "Gun_1",
+  "Hardpoint_1",
+  "Hardpoint_2",
+  "Hardpoint_3",
+  "Hardpoint_4",
+  "Prop",
+  "Rudder",
+  "Trail_L",
+  "Trail_R"
+ ],
+ "materials": [
+  "DarkMetal",
+  "Glass",
+  "Paint",
+  "Paint2",
+  "Rubber",
+  "Suit"
+ ],
+ "problems": []
+}

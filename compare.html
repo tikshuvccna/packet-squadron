@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>עם Blender ובלי</title>
+  <link rel="icon" href="data:,">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; overflow: hidden; background: #8ea3b8; font-family: Rubik, Arial, sans-serif; }
+    canvas { position: fixed; inset: 0; display: block; touch-action: none; }
+    /* the columns are drawn left to right: A, B, C */
+    #labels { position: fixed; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); direction: ltr; pointer-events: none; }
+    #labels div[hidden] { display: none; }
+    body.two #labels { grid-template-columns: repeat(2, 1fr); }
+    #labels div { direction: rtl; align-self: start; justify-self: center; margin: 12px 6px; background: #0b1726d9; color: #fff;
+      border-radius: 12px; padding: 8px 14px; text-align: center; max-width: 340px; }
+    #labels b { display: block; font-size: 1.05rem; }
+    #labels small { color: #b8cbe0; }
+    #bar { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; background: #0b1726d9;
+      border-radius: 12px; padding: 8px; white-space: nowrap; }
+    button { font: inherit; color: #fff; background: #1c3550; border: 0; border-radius: 8px; padding: 7px 13px; cursor: pointer; }
+    button.on { background: #e0962c; color: #111; }
+    @media (max-aspect-ratio: 1/1) {
+      #labels { grid-template-columns: 1fr; grid-template-rows: repeat(3, 1fr); }
+      #labels div { margin: 4px; padding: 4px 10px; font-size: .8rem; }
+    }
+  </style>
+</head>
+<body>
+  <div id="labels">
+    <div><b>א. עם Blender</b><small id="info-a">טוען…</small></div>
+    <div><b>ב. בלי Blender, קוד מושקע</b><small id="info-b"></small></div>
+    <div><b>ג. בלי Blender, צורות בסיסיות</b><small id="info-c"></small></div>
+  </div>
+  <div id="bar">
+    <button data-view="spin" class="on">מסתובב</button>
+    <button data-view="front">מלפנים</button>
+    <button data-view="side">מהצד</button>
+    <button data-view="top">מלמעלה</button>
+    <button data-view="rear">מאחור</button>
+    <button data-view="close">תקריב</button>
+  </div>
+  <script type="module" src="/src/compare/main.ts"></script>
+</body>
+</html>

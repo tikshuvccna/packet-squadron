@@ -1,0 +1,2130 @@
+{
+ "plane_trainer": {
+  "size": [
+   10.5,
+   10.5,
+   4.0
+  ],
+  "tris": 30000,
+  "nodes": [
+   "Body",
+   "Canopy",
+   "AileronL",
+   "AileronR",
+   "ElevatorL",
+   "ElevatorR",
+   "FlapL",
+   "FlapR",
+   "GearF",
+   "GearL",
+   "GearR",
+   "Gun_1",
+   "Hardpoint_1",
+   "Hardpoint_2",
+   "Hardpoint_3",
+   "Hardpoint_4",
+   "Trail_L",
+   "Trail_R",
+   "Cam_cockpit",
+   "Exhaust_1",
+   "Rudder",
+   "Prop"
+  ],
+  "ground": false
+ },
+ "plane_fighter": {
+  "size": [
+   10.5,
+   15.5,
+   4.8
+  ],
+  "tris": 30000,
+  "nodes": [
+   "Body",
+   "Canopy",
+   "AileronL",
+   "AileronR",
+   "ElevatorL",
+   "ElevatorR",
+   "FlapL",
+   "FlapR",
+   "GearF",
+   "GearL",
+   "GearR",
+   "Gun_1",
+   "Hardpoint_1",
+   "Hardpoint_2",
+   "Hardpoint_3",
+   "Hardpoint_4",
+   "Trail_L",
+   "Trail_R",
+   "Cam_cockpit",
+   "Exhaust_1",
+   "Rudder",
+   "Afterburner"
+  ],
+  "ground": false
+ },
+ "cockpit": {
+  "size": [
+   1.5,
+   2.2,
+   1.4
+  ],
+  "tris": 30000,
+  "nodes": [
+   "Frame",
+   "Panel",
+   "Stick",
+   "Throttle",
+   "Screen_Radar",
+   "Screen_Left",
+   "Screen_Right",
+   "Hud_Glass",
+   "Cam_cockpit"
+  ],
+  "ground": false
+ },
+ "drone_mosquito": {
+  "size": [
+   3.0,
+   3.2,
+   1.0
+  ],
+  "tris": 3500,
+  "nodes": [
+   "Body",
+   "Muzzle_1",
+   "Exhaust_1"
+  ],
+  "ground": false
+ },
+ "drone_wasp": {
+  "size": [
+   8.0,
+   8.5,
+   2.2
+  ],
+  "tris": 8000,
+  "nodes": [
+   "Body",
+   "AileronL",
+   "AileronR",
+   "Muzzle_1",
+   "Muzzle_2",
+   "Exhaust_1"
+  ],
+  "ground": false
+ },
+ "aa_turret": {
+  "size": [
+   5.0,
+   6.0,
+   4.0
+  ],
+  "tris": 5000,
+  "nodes": [
+   "Base",
+   "Yaw",
+   "Pitch",
+   "Muzzle_1",
+   "Muzzle_2",
+   "Wreck"
+  ],
+  "ground": true
+ },
+ "sam_truck": {
+  "size": [
+   3.2,
+   10.0,
+   4.0
+  ],
+  "tris": 8000,
+  "nodes": [
+   "Base",
+   "Yaw",
+   "Pitch",
+   "Muzzle_1",
+   "Muzzle_2",
+   "Wreck"
+  ],
+  "ground": true
+ },
+ "msl_air": {
+  "size": [
+   0.6,
+   3.0,
+   0.6
+  ],
+  "tris": 900,
+  "nodes": [
+   "Body",
+   "Exhaust_1"
+  ],
+  "ground": false
+ },
+ "msl_ground": {
+  "size": [
+   0.8,
+   2.6,
+   0.8
+  ],
+  "tris": 900,
+  "nodes": [
+   "Body",
+   "Exhaust_1"
+  ],
+  "ground": false
+ },
+ "rocket_pod": {
+  "size": [
+   0.45,
+   2.0,
+   0.45
+  ],
+  "tris": 1200,
+  "nodes": [
+   "Body",
+   "Muzzle_1"
+  ],
+  "ground": false
+ },
+ "rocket": {
+  "size": [
+   0.25,
+   1.4,
+   0.25
+  ],
+  "tris": 400,
+  "nodes": [
+   "Body",
+   "Exhaust_1"
+  ],
+  "ground": false
+ },
+ "bomb_standard": {
+  "size": [
+   0.7,
+   2.4,
+   0.7
+  ],
+  "tris": 700,
+  "nodes": [
+   "Body"
+  ],
+  "ground": false
+ },
+ "bomb_guided": {
+  "size": [
+   0.9,
+   2.8,
+   0.9
+  ],
+  "tris": 1100,
+  "nodes": [
+   "Body"
+  ],
+  "ground": false
+ },
+ "bomb_emp": {
+  "size": [
+   0.8,
+   2.0,
+   0.8
+  ],
+  "tris": 1200,
+  "nodes": [
+   "Body"
+  ],
+  "ground": false
+ },
+ "drop_tank": {
+  "size": [
+   0.9,
+   5.0,
+   0.9
+  ],
+  "tris": 600,
+  "nodes": [
+   "Body"
+  ],
+  "ground": false
+ },
+ "control_tower": {
+  "size": [
+   14.0,
+   14.0,
+   32.0
+  ],
+  "tris": 8000,
+  "nodes": [
+   "Body",
+   "RadarDish",
+   "Col_1"
+  ],
+  "ground": true
+ },
+ "hangar": {
+  "size": [
+   40.0,
+   35.0,
+   14.0
+  ],
+  "tris": 10000,
+  "nodes": [
+   "Body",
+   "DoorL",
+   "DoorR",
+   "Col_1",
+   "Col_2",
+   "Col_3"
+  ],
+  "ground": true
+ },
+ "runway_light": {
+  "size": [
+   0.4,
+   0.4,
+   0.5
+  ],
+  "tris": 150,
+  "nodes": [
+   "Body"
+  ],
+  "ground": true
+ },
+ "approach_light": {
+  "size": [
+   3.0,
+   0.5,
+   2.0
+  ],
+  "tris": 500,
+  "nodes": [
+   "Body"
+  ],
+  "ground": true
+ },
+ "windsock": {
+  "size": [
+   3.5,
+   1.0,
+   6.0
+  ],
+  "tris": 600,
+  "nodes": [
+   "Body",
+   "Sock"
+  ],
+  "ground": true
+ },
+ "fuel_truck": {
+  "size": [
+   2.8,
+   9.0,
+   3.2
+  ],
+  "tris": 5000,
+  "nodes": [
+   "Body"
+  ],
+  "ground": true
+ },
+ "tow_tractor": {
+  "size": [
+   2.2,
+   4.0,
+   1.8
+  ],
+  "tris": 2500,
+  "nodes": [
+   "Body"
+  ],
+  "ground": true
+ },
+ "boarding_ladder": {
+  "size": [
+   1.2,
+   3.0,
+   3.0
+  ],
+  "tris": 800,
+  "nodes": [
+   "Body"
+  ],
+  "ground": true
+ },
+ "field_tent": {
+  "size": [
+   6.0,
+   8.0,
+   3.5
+  ],
+  "tris": 1000,
+  "nodes": [
+   "Body"
+  ],
+  "ground": true
+ },
+ "ring_gate": {
+  "size": [
+   30.0,
+   3.0,
+   30.0
+  ],
+  "tris": 2500,
+  "nodes": [
+   "Body",
+   "Glow"
+  ],
+  "ground": false
+ },
+ "router_gate": {
+  "size": [
+   120.0,
+   20.0,
+   120.0
+  ],
+  "tris": 14000,
+  "nodes": [
+   "Body",
+   "Ring",
+   "Core",
+   "Col_1",
+   "Col_2",
+   "Col_3",
+   "Col_4"
+  ],
+  "ground": false
+ },
+ "pickup_repair": {
+  "size": [
+   4.0,
+   4.0,
+   4.0
+  ],
+  "tris": 800,
+  "nodes": [
+   "Body"
+  ],
+  "ground": false
+ },
+ "pickup_ammo": {
+  "size": [
+   4.0,
+   4.0,
+   4.0
+  ],
+  "tris": 800,
+  "nodes": [
+   "Body"
+  ],
+  "ground": false
+ },
+ "pickup_card": {
+  "size": [
+   3.0,
+   0.6,
+   4.0
+  ],
+  "tris": 600,
+  "nodes": [
+   "Body"
+  ],
+  "ground": false
+ },
+ "supply_crate": {
+  "size": [
+   6.0,
+   6.0,
+   9.0
+  ],
+  "tris": 2500,
+  "nodes": [
+   "Crate",
+   "Chute"
+  ],
+  "ground": false
+ },
+ "rescue_chute": {
+  "size": [
+   7.0,
+   7.0,
+   9.0
+  ],
+  "tris": 3000,
+  "nodes": [
+   "Body",
+   "Chute"
+  ],
+  "ground": false
+ },
+ "masada_ruins": {
+  "size": [
+   180.0,
+   400.0,
+   14.0
+  ],
+  "tris": 22000,
+  "nodes": [
+   "Body",
+   "LOD1",
+   "Col_1"
+  ],
+  "ground": true
+ },
+ "tlv_towers": {
+  "size": [
+   170.0,
+   140.0,
+   185.0
+  ],
+  "tris": 18000,
+  "nodes": [
+   "Body",
+   "LOD1",
+   "Col_1",
+   "Col_2",
+   "Col_3"
+  ],
+  "ground": true
+ },
+ "port_crane": {
+  "size": [
+   35.0,
+   90.0,
+   70.0
+  ],
+  "tris": 7000,
+  "nodes": [
+   "Body",
+   "LOD1",
+   "Col_1",
+   "Col_2"
+  ],
+  "ground": true
+ },
+ "container_stack": {
+  "size": [
+   24.0,
+   12.0,
+   13.0
+  ],
+  "tris": 1500,
+  "nodes": [
+   "Body"
+  ],
+  "ground": true
+ },
+ "house_desert_a": {
+  "size": [
+   10.0,
+   10.0,
+   7.0
+  ],
+  "tris": 1200,
+  "nodes": [
+   "Body"
+  ],
+  "ground": true
+ },
+ "house_desert_b": {
+  "size": [
+   14.0,
+   10.0,
+   8.0
+  ],
+  "tris": 1500,
+  "nodes": [
+   "Body"
+  ],
+  "ground": true
+ },
+ "house_desert_c": {
+  "size": [
+   8.0,
+   14.0,
+   6.0
+  ],
+  "tris": 1200,
+  "nodes": [
+   "Body"
+  ],
+  "ground": true
+ },
+ "water_tower": {
+  "size": [
+   10.0,
+   10.0,
+   24.0
+  ],
+  "tris": 1500,
+  "nodes": [
+   "Body"
+  ],
+  "ground": true
+ },
+ "resort_hotel": {
+  "size": [
+   60.0,
+   24.0,
+   40.0
+  ],
+  "tris": 3500,
+  "nodes": [
+   "Body"
+  ],
+  "ground": true
+ },
+ "salt_formation": {
+  "size": [
+   20.0,
+   20.0,
+   3.0
+  ],
+  "tris": 900,
+  "nodes": [
+   "Body"
+  ],
+  "ground": true
+ },
+ "tree_palm": {
+  "size": [
+   7.0,
+   7.0,
+   10.0
+  ],
+  "tris": 900,
+  "nodes": [
+   "Body"
+  ],
+  "ground": true
+ },
+ "tree_olive": {
+  "size": [
+   7.0,
+   7.0,
+   6.0
+  ],
+  "tris": 900,
+  "nodes": [
+   "Body"
+  ],
+  "ground": true
+ },
+ "tree_pine": {
+  "size": [
+   6.0,
+   6.0,
+   14.0
+  ],
+  "tris": 700,
+  "nodes": [
+   "Body"
+  ],
+  "ground": true
+ },
+ "tree_broadleaf": {
+  "size": [
+   10.0,
+   10.0,
+   12.0
+  ],
+  "tris": 900,
+  "nodes": [
+   "Body"
+  ],
+  "ground": true
+ },
+ "tree_blossom": {
+  "size": [
+   9.0,
+   9.0,
+   9.0
+  ],
+  "tris": 900,
+  "nodes": [
+   "Body"
+  ],
+  "ground": true
+ },
+ "rock_a": {
+  "size": [
+   8.0,
+   7.0,
+   5.0
+  ],
+  "tris": 400,
+  "nodes": [
+   "Body"
+  ],
+  "ground": true
+ },
+ "rock_b": {
+  "size": [
+   14.0,
+   10.0,
+   12.0
+  ],
+  "tris": 600,
+  "nodes": [
+   "Body"
+  ],
+  "ground": true
+ },
+ "rock_c": {
+  "size": [
+   6.0,
+   6.0,
+   3.0
+  ],
+  "tris": 300,
+  "nodes": [
+   "Body"
+  ],
+  "ground": true
+ },
+ "drone_hornet": {
+  "size": [
+   9.0,
+   10.0,
+   2.5
+  ],
+  "tris": 9000,
+  "nodes": [
+   "Body",
+   "AileronL",
+   "AileronR",
+   "Muzzle_1",
+   "Muzzle_2",
+   "Exhaust_1",
+   "Exhaust_2"
+  ],
+  "ground": false
+ },
+ "drone_manta": {
+  "size": [
+   24.0,
+   12.0,
+   3.5
+  ],
+  "tris": 9000,
+  "nodes": [
+   "Body",
+   "BayDoor",
+   "Muzzle_1",
+   "Exhaust_1",
+   "Exhaust_2"
+  ],
+  "ground": false
+ },
+ "drone_jellyfish": {
+  "size": [
+   18.0,
+   18.0,
+   26.0
+  ],
+  "tris": 9000,
+  "nodes": [
+   "Body",
+   "Dish",
+   "WeakPoint_1",
+   "WeakPoint_2",
+   "WeakPoint_3"
+  ],
+  "ground": false
+ },
+ "jammer_tower": {
+  "size": [
+   10.0,
+   10.0,
+   35.0
+  ],
+  "tris": 7000,
+  "nodes": [
+   "Body",
+   "Emitter",
+   "Wreck",
+   "Col_1"
+  ],
+  "ground": true
+ },
+ "radar_station": {
+  "size": [
+   14.0,
+   14.0,
+   16.0
+  ],
+  "tris": 6000,
+  "nodes": [
+   "Body",
+   "Dish",
+   "Wreck",
+   "Col_1"
+  ],
+  "ground": true
+ },
+ "drone_factory": {
+  "size": [
+   40.0,
+   60.0,
+   16.0
+  ],
+  "tris": 10000,
+  "nodes": [
+   "Body",
+   "Door",
+   "Wreck",
+   "Col_1"
+  ],
+  "ground": true
+ },
+ "fuel_depot": {
+  "size": [
+   25.0,
+   20.0,
+   10.0
+  ],
+  "tris": 4000,
+  "nodes": [
+   "Body",
+   "Wreck",
+   "Col_1"
+  ],
+  "ground": true
+ },
+ "malware_core": {
+  "size": [
+   20.0,
+   20.0,
+   24.0
+  ],
+  "tris": 9000,
+  "nodes": [
+   "Body",
+   "Core",
+   "WeakPoint_1",
+   "WeakPoint_2",
+   "Wreck",
+   "Col_1"
+  ],
+  "ground": true
+ },
+ "gunboat": {
+  "size": [
+   8.0,
+   30.0,
+   10.0
+  ],
+  "tris": 7000,
+  "nodes": [
+   "Base",
+   "Yaw",
+   "Pitch",
+   "Muzzle_1",
+   "Wreck"
+  ],
+  "ground": "water"
+ },
+ "drone_ship": {
+  "size": [
+   40.0,
+   180.0,
+   35.0
+  ],
+  "tris": 15000,
+  "nodes": [
+   "Base",
+   "Yaw",
+   "Pitch",
+   "Muzzle_1",
+   "WeakPoint_1",
+   "WeakPoint_2",
+   "Wreck",
+   "Col_1"
+  ],
+  "ground": "water"
+ },
+ "plane_cargo": {
+  "size": [
+   40.0,
+   34.0,
+   12.0
+  ],
+  "tris": 18000,
+  "nodes": [
+   "Body",
+   "Prop_1",
+   "Prop_2",
+   "Prop_3",
+   "Prop_4",
+   "RampDoor"
+  ],
+  "ground": false
+ },
+ "heli_rescue": {
+  "size": [
+   14.0,
+   17.0,
+   5.0
+  ],
+  "tris": 12000,
+  "nodes": [
+   "Body",
+   "Rotor",
+   "TailRotor"
+  ],
+  "ground": false
+ },
+ "char_commander": {
+  "size": [
+   0.6,
+   0.45,
+   0.9
+  ],
+  "tris": 8000,
+  "nodes": [
+   "Body",
+   "Head",
+   "Visor"
+  ],
+  "ground": true
+ },
+ "char_mechanic": {
+  "size": [
+   0.6,
+   0.45,
+   0.9
+  ],
+  "tris": 8000,
+  "nodes": [
+   "Body",
+   "Head",
+   "Visor"
+  ],
+  "ground": true
+ },
+ "char_radio": {
+  "size": [
+   0.6,
+   0.45,
+   0.9
+  ],
+  "tris": 8000,
+  "nodes": [
+   "Body",
+   "Head",
+   "Visor"
+  ],
+  "ground": true
+ },
+ "char_wingman": {
+  "size": [
+   0.6,
+   0.45,
+   0.9
+  ],
+  "tris": 8000,
+  "nodes": [
+   "Body",
+   "Head",
+   "Visor"
+  ],
+  "ground": true
+ },
+ "char_static": {
+  "size": [
+   0.7,
+   0.5,
+   0.9
+  ],
+  "tris": 8000,
+  "nodes": [
+   "Body",
+   "Head",
+   "Visor"
+  ],
+  "ground": true
+ },
+ "plane_strike": {
+  "size": [
+   17.0,
+   16.0,
+   5.0
+  ],
+  "tris": 30000,
+  "nodes": [
+   "Body",
+   "Canopy",
+   "AileronL",
+   "AileronR",
+   "ElevatorL",
+   "ElevatorR",
+   "FlapL",
+   "FlapR",
+   "GearF",
+   "GearL",
+   "GearR",
+   "Gun_1",
+   "Hardpoint_1",
+   "Hardpoint_2",
+   "Hardpoint_3",
+   "Hardpoint_4",
+   "Trail_L",
+   "Trail_R",
+   "Cam_cockpit",
+   "Exhaust_1",
+   "RudderL",
+   "RudderR",
+   "Hardpoint_5",
+   "Hardpoint_6",
+   "Exhaust_2"
+  ],
+  "ground": false
+ },
+ "plane_elite": {
+  "size": [
+   14.0,
+   19.0,
+   5.0
+  ],
+  "tris": 30000,
+  "nodes": [
+   "Body",
+   "Canopy",
+   "AileronL",
+   "AileronR",
+   "ElevatorL",
+   "ElevatorR",
+   "FlapL",
+   "FlapR",
+   "GearF",
+   "GearL",
+   "GearR",
+   "Gun_1",
+   "Hardpoint_1",
+   "Hardpoint_2",
+   "Hardpoint_3",
+   "Hardpoint_4",
+   "Trail_L",
+   "Trail_R",
+   "Cam_cockpit",
+   "Exhaust_1",
+   "RudderL",
+   "RudderR",
+   "Afterburner",
+   "Exhaust_2"
+  ],
+  "ground": false
+ },
+ "carrier": {
+  "size": [
+   75.0,
+   300.0,
+   55.0
+  ],
+  "tris": 30000,
+  "nodes": [
+   "Body",
+   "Radar",
+   "Wire_1",
+   "Wire_2",
+   "Wire_3",
+   "Wire_4",
+   "Catapult_1",
+   "Catapult_2",
+   "Spawn",
+   "Col_1",
+   "Col_2"
+  ],
+  "ground": "water"
+ },
+ "boss_mothership": {
+  "size": [
+   90.0,
+   70.0,
+   24.0
+  ],
+  "tris": 40000,
+  "nodes": [
+   "Body",
+   "Core",
+   "WeakPoint_1",
+   "WeakPoint_2",
+   "WeakPoint_3",
+   "WeakPoint_4",
+   "Yaw_1",
+   "Yaw_2",
+   "Muzzle_1",
+   "Muzzle_2",
+   "Bay_1",
+   "Bay_2",
+   "Wreck"
+  ],
+  "ground": false
+ },
+ "pyramid_great": {
+  "size": [
+   230.0,
+   230.0,
+   139.0
+  ],
+  "tris": 12000,
+  "nodes": [
+   "Body",
+   "LOD1",
+   "Col_1",
+   "Col_2",
+   "Col_3"
+  ],
+  "ground": true
+ },
+ "pyramid_second": {
+  "size": [
+   215.0,
+   215.0,
+   143.0
+  ],
+  "tris": 12000,
+  "nodes": [
+   "Body",
+   "LOD1",
+   "Col_1",
+   "Col_2",
+   "Col_3"
+  ],
+  "ground": true
+ },
+ "pyramid_small": {
+  "size": [
+   105.0,
+   105.0,
+   65.0
+  ],
+  "tris": 6000,
+  "nodes": [
+   "Body",
+   "LOD1",
+   "Col_1",
+   "Col_2"
+  ],
+  "ground": true
+ },
+ "cairo_tower": {
+  "size": [
+   30.0,
+   30.0,
+   187.0
+  ],
+  "tris": 14000,
+  "nodes": [
+   "Body",
+   "LOD1",
+   "Col_1"
+  ],
+  "ground": true
+ },
+ "felucca": {
+  "size": [
+   5.0,
+   15.0,
+   17.0
+  ],
+  "tris": 1200,
+  "nodes": [
+   "Body"
+  ],
+  "ground": "water"
+ },
+ "house_nile_a": {
+  "size": [
+   12.0,
+   12.0,
+   9.0
+  ],
+  "tris": 1200,
+  "nodes": [
+   "Body"
+  ],
+  "ground": true
+ },
+ "house_nile_b": {
+  "size": [
+   16.0,
+   12.0,
+   14.0
+  ],
+  "tris": 1500,
+  "nodes": [
+   "Body"
+  ],
+  "ground": true
+ },
+ "eiffel_tower": {
+  "size": [
+   125.0,
+   125.0,
+   330.0
+  ],
+  "tris": 40000,
+  "nodes": [
+   "Body",
+   "LOD1",
+   "Col_1",
+   "Col_2",
+   "Col_3",
+   "Col_4",
+   "Col_5",
+   "Col_6"
+  ],
+  "ground": true
+ },
+ "arc_triomphe": {
+  "size": [
+   45.0,
+   22.0,
+   50.0
+  ],
+  "tris": 14000,
+  "nodes": [
+   "Body",
+   "LOD1",
+   "Col_1",
+   "Col_2",
+   "Col_3"
+  ],
+  "ground": true
+ },
+ "glass_pyramid": {
+  "size": [
+   35.0,
+   35.0,
+   22.0
+  ],
+  "tris": 4000,
+  "nodes": [
+   "Body",
+   "LOD1",
+   "Col_1"
+  ],
+  "ground": true
+ },
+ "chalet": {
+  "size": [
+   11.0,
+   13.0,
+   9.0
+  ],
+  "tris": 1500,
+  "nodes": [
+   "Body"
+  ],
+  "ground": true
+ },
+ "cable_pylon": {
+  "size": [
+   10.0,
+   10.0,
+   40.0
+  ],
+  "tris": 1500,
+  "nodes": [
+   "Body",
+   "Col_1"
+  ],
+  "ground": true
+ },
+ "cable_cabin": {
+  "size": [
+   3.5,
+   4.5,
+   4.0
+  ],
+  "tris": 900,
+  "nodes": [
+   "Body"
+  ],
+  "ground": false
+ },
+ "tower_bridge": {
+  "size": [
+   244.0,
+   28.0,
+   65.0
+  ],
+  "tris": 35000,
+  "nodes": [
+   "Body",
+   "LOD1",
+   "BasculeL",
+   "BasculeR",
+   "Col_1",
+   "Col_2",
+   "Col_3",
+   "Col_4"
+  ],
+  "ground": true
+ },
+ "westminster": {
+  "size": [
+   260.0,
+   80.0,
+   98.0
+  ],
+  "tris": 35000,
+  "nodes": [
+   "Body",
+   "LOD1",
+   "Col_1",
+   "Col_2",
+   "Col_3"
+  ],
+  "ground": true
+ },
+ "london_eye": {
+  "size": [
+   130.0,
+   35.0,
+   135.0
+  ],
+  "tris": 20000,
+  "nodes": [
+   "Body",
+   "Wheel",
+   "LOD1",
+   "Col_1"
+  ],
+  "ground": true
+ },
+ "euro_house_a": {
+  "size": [
+   12.0,
+   10.0,
+   14.0
+  ],
+  "tris": 1500,
+  "nodes": [
+   "Body"
+  ],
+  "ground": true
+ },
+ "euro_house_b": {
+  "size": [
+   20.0,
+   14.0,
+   20.0
+  ],
+  "tris": 2000,
+  "nodes": [
+   "Body"
+  ],
+  "ground": true
+ },
+ "euro_house_c": {
+  "size": [
+   14.0,
+   14.0,
+   24.0
+  ],
+  "tris": 1800,
+  "nodes": [
+   "Body"
+  ],
+  "ground": true
+ },
+ "euro_office": {
+  "size": [
+   24.0,
+   20.0,
+   36.0
+  ],
+  "tris": 2000,
+  "nodes": [
+   "Body"
+  ],
+  "ground": true
+ },
+ "clock_hall": {
+  "size": [
+   30.0,
+   18.0,
+   22.0
+  ],
+  "tris": 2500,
+  "nodes": [
+   "Body"
+  ],
+  "ground": true
+ },
+ "stone_bridge": {
+  "size": [
+   80.0,
+   12.0,
+   12.0
+  ],
+  "tris": 2500,
+  "nodes": [
+   "Body",
+   "Col_1"
+  ],
+  "ground": true
+ },
+ "golden_gate": {
+  "size": [
+   900.0,
+   32.0,
+   200.0
+  ],
+  "tris": 35000,
+  "nodes": [
+   "Body",
+   "LOD1",
+   "Col_1",
+   "Col_2",
+   "Col_3"
+  ],
+  "ground": true
+ },
+ "hoover_dam": {
+  "size": [
+   380.0,
+   200.0,
+   220.0
+  ],
+  "tris": 22000,
+  "nodes": [
+   "Body",
+   "LOD1",
+   "Col_1",
+   "Col_2"
+  ],
+  "ground": true
+ },
+ "sky_deco_spire": {
+  "size": [
+   60.0,
+   60.0,
+   380.0
+  ],
+  "tris": 12000,
+  "nodes": [
+   "Body",
+   "LOD1",
+   "Col_1",
+   "Col_2"
+  ],
+  "ground": true
+ },
+ "sky_crown": {
+  "size": [
+   45.0,
+   45.0,
+   300.0
+  ],
+  "tris": 10000,
+  "nodes": [
+   "Body",
+   "LOD1",
+   "Col_1"
+  ],
+  "ground": true
+ },
+ "sky_glass_a": {
+  "size": [
+   50.0,
+   40.0,
+   260.0
+  ],
+  "tris": 5000,
+  "nodes": [
+   "Body",
+   "LOD1",
+   "Col_1"
+  ],
+  "ground": true
+ },
+ "sky_glass_b": {
+  "size": [
+   40.0,
+   40.0,
+   190.0
+  ],
+  "tris": 4000,
+  "nodes": [
+   "Body",
+   "LOD1",
+   "Col_1"
+  ],
+  "ground": true
+ },
+ "sky_brick": {
+  "size": [
+   50.0,
+   35.0,
+   110.0
+  ],
+  "tris": 4000,
+  "nodes": [
+   "Body",
+   "LOD1",
+   "Col_1"
+  ],
+  "ground": true
+ },
+ "tokyo_tower": {
+  "size": [
+   80.0,
+   80.0,
+   333.0
+  ],
+  "tris": 30000,
+  "nodes": [
+   "Body",
+   "LOD1",
+   "Col_1",
+   "Col_2",
+   "Col_3",
+   "Col_4",
+   "Col_5"
+  ],
+  "ground": true
+ },
+ "rainbow_bridge": {
+  "size": [
+   800.0,
+   32.0,
+   126.0
+  ],
+  "tris": 25000,
+  "nodes": [
+   "Body",
+   "LOD1",
+   "Col_1",
+   "Col_2",
+   "Col_3"
+  ],
+  "ground": true
+ },
+ "japan_castle": {
+  "size": [
+   55.0,
+   45.0,
+   50.0
+  ],
+  "tris": 20000,
+  "nodes": [
+   "Body",
+   "LOD1",
+   "Col_1"
+  ],
+  "ground": true
+ },
+ "bullet_train": {
+  "size": [
+   3.5,
+   80.0,
+   4.5
+  ],
+  "tris": 8000,
+  "nodes": [
+   "Car_1",
+   "Car_2",
+   "Car_3"
+  ],
+  "ground": true
+ },
+ "house_japan_a": {
+  "size": [
+   10.0,
+   9.0,
+   7.0
+  ],
+  "tris": 1200,
+  "nodes": [
+   "Body"
+  ],
+  "ground": true
+ },
+ "house_japan_b": {
+  "size": [
+   14.0,
+   10.0,
+   18.0
+  ],
+  "tris": 1500,
+  "nodes": [
+   "Body"
+  ],
+  "ground": true
+ },
+ "city_block_a": {
+  "size": [
+   24.0,
+   24.0,
+   30.0
+  ],
+  "tris": 1800,
+  "nodes": [
+   "Body"
+  ],
+  "ground": true
+ },
+ "city_block_b": {
+  "size": [
+   30.0,
+   20.0,
+   18.0
+  ],
+  "tris": 1500,
+  "nodes": [
+   "Body"
+  ],
+  "ground": true
+ },
+ "city_block_c": {
+  "size": [
+   20.0,
+   20.0,
+   60.0
+  ],
+  "tris": 2200,
+  "nodes": [
+   "Body"
+  ],
+  "ground": true
+ },
+ "city_block_d": {
+  "size": [
+   18.0,
+   26.0,
+   45.0
+  ],
+  "tris": 2000,
+  "nodes": [
+   "Body"
+  ],
+  "ground": true
+ },
+ "warehouse": {
+  "size": [
+   40.0,
+   24.0,
+   10.0
+  ],
+  "tris": 1200,
+  "nodes": [
+   "Body"
+  ],
+  "ground": true
+ },
+ "factory_stacks": {
+  "size": [
+   35.0,
+   30.0,
+   45.0
+  ],
+  "tris": 2000,
+  "nodes": [
+   "Body",
+   "Col_1"
+  ],
+  "ground": true
+ },
+ "cargo_ship": {
+  "size": [
+   30.0,
+   180.0,
+   40.0
+  ],
+  "tris": 5000,
+  "nodes": [
+   "Body",
+   "Col_1"
+  ],
+  "ground": "water"
+ },
+ "ferry": {
+  "size": [
+   16.0,
+   50.0,
+   18.0
+  ],
+  "tris": 3000,
+  "nodes": [
+   "Body"
+  ],
+  "ground": "water"
+ },
+ "sailboat": {
+  "size": [
+   4.0,
+   12.0,
+   15.0
+  ],
+  "tris": 900,
+  "nodes": [
+   "Body"
+  ],
+  "ground": "water"
+ },
+ "lighthouse": {
+  "size": [
+   14.0,
+   14.0,
+   35.0
+  ],
+  "tris": 2500,
+  "nodes": [
+   "Body",
+   "Lamp",
+   "Col_1"
+  ],
+  "ground": true
+ },
+ "wind_turbine": {
+  "size": [
+   90.0,
+   10.0,
+   135.0
+  ],
+  "tris": 2500,
+  "nodes": [
+   "Body",
+   "Rotor"
+  ],
+  "ground": true
+ },
+ "hot_air_balloon": {
+  "size": [
+   18.0,
+   18.0,
+   24.0
+  ],
+  "tris": 2500,
+  "nodes": [
+   "Body"
+  ],
+  "ground": true
+ },
+ "map_table": {
+  "size": [
+   4.0,
+   4.0,
+   1.4
+  ],
+  "tris": 6000,
+  "nodes": [
+   "Body",
+   "Screen"
+  ],
+  "ground": true
+ },
+ "tool_cart": {
+  "size": [
+   1.4,
+   0.8,
+   1.2
+  ],
+  "tris": 2500,
+  "nodes": [
+   "Body"
+  ],
+  "ground": true
+ },
+ "workbench": {
+  "size": [
+   3.0,
+   1.2,
+   1.8
+  ],
+  "tris": 3500,
+  "nodes": [
+   "Body"
+  ],
+  "ground": true
+ },
+ "jet_engine_stand": {
+  "size": [
+   1.6,
+   4.0,
+   2.0
+  ],
+  "tris": 6000,
+  "nodes": [
+   "Body"
+  ],
+  "ground": true
+ },
+ "lockers": {
+  "size": [
+   3.0,
+   0.7,
+   2.2
+  ],
+  "tris": 1200,
+  "nodes": [
+   "Body"
+  ],
+  "ground": true
+ },
+ "briefing_board": {
+  "size": [
+   4.0,
+   0.4,
+   2.6
+  ],
+  "tris": 1200,
+  "nodes": [
+   "Body",
+   "Screen"
+  ],
+  "ground": true
+ },
+ "ammo_rack": {
+  "size": [
+   3.0,
+   1.2,
+   1.4
+  ],
+  "tris": 2000,
+  "nodes": [
+   "Body"
+  ],
+  "ground": true
+ },
+ "plane_delta": {
+  "size": [
+   10.5,
+   15.0,
+   4.8
+  ],
+  "tris": 30000,
+  "nodes": [
+   "Body",
+   "Canopy",
+   "AileronL",
+   "AileronR",
+   "ElevatorL",
+   "ElevatorR",
+   "FlapL",
+   "FlapR",
+   "GearF",
+   "GearL",
+   "GearR",
+   "Gun_1",
+   "Hardpoint_1",
+   "Hardpoint_2",
+   "Hardpoint_3",
+   "Hardpoint_4",
+   "Trail_L",
+   "Trail_R",
+   "Cam_cockpit",
+   "Exhaust_1",
+   "Rudder",
+   "Afterburner"
+  ],
+  "ground": false
+ },
+ "plane_twin": {
+  "size": [
+   14.0,
+   19.5,
+   5.2
+  ],
+  "tris": 30000,
+  "nodes": [
+   "Body",
+   "Canopy",
+   "AileronL",
+   "AileronR",
+   "ElevatorL",
+   "ElevatorR",
+   "FlapL",
+   "FlapR",
+   "GearF",
+   "GearL",
+   "GearR",
+   "Gun_1",
+   "Hardpoint_1",
+   "Hardpoint_2",
+   "Hardpoint_3",
+   "Hardpoint_4",
+   "Trail_L",
+   "Trail_R",
+   "Cam_cockpit",
+   "Exhaust_1",
+   "RudderL",
+   "RudderR",
+   "Afterburner",
+   "Hardpoint_5",
+   "Hardpoint_6",
+   "Exhaust_2"
+  ],
+  "ground": false
+ },
+ "plane_swing": {
+  "size": [
+   17.0,
+   18.0,
+   5.0
+  ],
+  "tris": 30000,
+  "nodes": [
+   "Body",
+   "Canopy",
+   "AileronL",
+   "AileronR",
+   "ElevatorL",
+   "ElevatorR",
+   "FlapL",
+   "FlapR",
+   "GearF",
+   "GearL",
+   "GearR",
+   "Gun_1",
+   "Hardpoint_1",
+   "Hardpoint_2",
+   "Hardpoint_3",
+   "Hardpoint_4",
+   "Trail_L",
+   "Trail_R",
+   "Cam_cockpit",
+   "Exhaust_1",
+   "RudderL",
+   "RudderR",
+   "Afterburner",
+   "WingL",
+   "WingR",
+   "Exhaust_2"
+  ],
+  "ground": false
+ },
+ "plane_vtol": {
+  "size": [
+   9.5,
+   14.0,
+   4.5
+  ],
+  "tris": 30000,
+  "nodes": [
+   "Body",
+   "Canopy",
+   "AileronL",
+   "AileronR",
+   "ElevatorL",
+   "ElevatorR",
+   "FlapL",
+   "FlapR",
+   "GearF",
+   "GearL",
+   "GearR",
+   "Gun_1",
+   "Hardpoint_1",
+   "Hardpoint_2",
+   "Hardpoint_3",
+   "Hardpoint_4",
+   "Trail_L",
+   "Trail_R",
+   "Cam_cockpit",
+   "Exhaust_1",
+   "Rudder",
+   "Nozzle_1",
+   "Nozzle_2",
+   "Nozzle_3",
+   "Nozzle_4"
+  ],
+  "ground": false
+ },
+ "plane_classic": {
+  "size": [
+   11.0,
+   9.8,
+   3.8
+  ],
+  "tris": 30000,
+  "nodes": [
+   "Body",
+   "Canopy",
+   "AileronL",
+   "AileronR",
+   "ElevatorL",
+   "ElevatorR",
+   "FlapL",
+   "FlapR",
+   "GearF",
+   "GearL",
+   "GearR",
+   "Gun_1",
+   "Hardpoint_1",
+   "Hardpoint_2",
+   "Hardpoint_3",
+   "Hardpoint_4",
+   "Trail_L",
+   "Trail_R",
+   "Cam_cockpit",
+   "Exhaust_1",
+   "Rudder",
+   "Prop"
+  ],
+  "ground": false
+ },
+ "burj_khalifa": {
+  "size": [
+   90.0,
+   90.0,
+   600.0
+  ],
+  "tris": 30000,
+  "nodes": [
+   "Body",
+   "LOD1",
+   "Col_1",
+   "Col_2",
+   "Col_3"
+  ],
+  "ground": true
+ },
+ "sail_hotel": {
+  "size": [
+   100.0,
+   100.0,
+   260.0
+  ],
+  "tris": 18000,
+  "nodes": [
+   "Body",
+   "LOD1",
+   "Col_1"
+  ],
+  "ground": true
+ },
+ "ring_museum": {
+  "size": [
+   70.0,
+   40.0,
+   75.0
+  ],
+  "tris": 12000,
+  "nodes": [
+   "Body",
+   "LOD1",
+   "Col_1",
+   "Col_2"
+  ],
+  "ground": true
+ },
+ "opera_house": {
+  "size": [
+   120.0,
+   185.0,
+   67.0
+  ],
+  "tris": 25000,
+  "nodes": [
+   "Body",
+   "LOD1",
+   "Col_1",
+   "Col_2"
+  ],
+  "ground": true
+ },
+ "harbour_bridge": {
+  "size": [
+   500.0,
+   50.0,
+   134.0
+  ],
+  "tris": 25000,
+  "nodes": [
+   "Body",
+   "LOD1",
+   "Col_1",
+   "Col_2",
+   "Col_3"
+  ],
+  "ground": true
+ },
+ "colosseum": {
+  "size": [
+   188.0,
+   156.0,
+   50.0
+  ],
+  "tris": 35000,
+  "nodes": [
+   "Body",
+   "LOD1",
+   "Col_1",
+   "Col_2",
+   "Col_3",
+   "Col_4"
+  ],
+  "ground": true
+ },
+ "aqueduct": {
+  "size": [
+   200.0,
+   6.0,
+   35.0
+  ],
+  "tris": 8000,
+  "nodes": [
+   "Body",
+   "LOD1",
+   "Col_1"
+  ],
+  "ground": true
+ },
+ "crew_commander": {
+  "size": [
+   0.7,
+   0.5,
+   1.72
+  ],
+  "tris": 12000,
+  "nodes": [
+   "Body",
+   "Head"
+  ],
+  "ground": true
+ },
+ "crew_mechanic": {
+  "size": [
+   0.7,
+   0.5,
+   1.78
+  ],
+  "tris": 12000,
+  "nodes": [
+   "Body",
+   "Head"
+  ],
+  "ground": true
+ },
+ "crew_radio": {
+  "size": [
+   0.7,
+   0.5,
+   1.7
+  ],
+  "tris": 12000,
+  "nodes": [
+   "Body",
+   "Head"
+  ],
+  "ground": true
+ },
+ "crew_wingman": {
+  "size": [
+   0.7,
+   0.5,
+   1.74
+  ],
+  "tris": 12000,
+  "nodes": [
+   "Body",
+   "Head"
+  ],
+  "ground": true
+ }
+}
