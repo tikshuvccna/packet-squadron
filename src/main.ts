@@ -1,7 +1,7 @@
 import { ACESFilmicToneMapping, PCFShadowMap, PerspectiveCamera, Quaternion, Scene, Vector3, WebGLRenderer } from 'three';
 import './ui/style.css';
 import { Sound } from './audio/audio';
-import type { Mood } from './audio/score';
+import type { Mood } from './audio/playlist';
 import {
   ALL_CHAPTERS, bonusNeed, chapterDone, chapterOf, extraMissiles, GAMES, nextIndex, paints, prize, STEPS, unlocked, type GameId, type Step,
 } from './campaign';
@@ -200,6 +200,7 @@ function setMode(next: typeof mode): void {
   if (next !== 'over') $('result').hidden = true;
   if (next === 'pause') sound.suspend();
   else if (next !== 'menu') sound.start();
+  else sound.wake();
   if (next === 'menu') renderMenu();
 }
 
@@ -672,6 +673,11 @@ for (const b of $('levels').querySelectorAll<HTMLButtonElement>('button')) {
 }
 $<HTMLInputElement>('music').checked = sound.musicOn;
 $<HTMLInputElement>('music').onchange = (e) => sound.setMusic((e.target as HTMLInputElement).checked);
+// a hidden tab is a quiet one
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) sound.suspend();
+  else if (mode !== 'pause') sound.wake();
+});
 // browsers let sound begin only after the player has done something
 for (const first of ['pointerdown', 'keydown']) {
   addEventListener(first, () => {
@@ -1103,7 +1109,7 @@ function frame(now: number): void {
     pos: state.pos.toArray(), fps: Math.round(fps), calls, tris: triangles, grade: mission.grade,
     wave: mission.wave, gate: gates?.next ?? -1, score: gates?.score ?? 0, region: regionId, kills: combat?.kills ?? 0,
     hp: combat ? Math.round(combat.hp) : 100, credits: progress.credits,
-    world: playingWorld ? world.state() : null,
+    world: playingWorld ? world.state() : null, song: sound.music.now,
   } });
   requestAnimationFrame(frame);
 }

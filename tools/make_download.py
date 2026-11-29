@@ -1,6 +1,6 @@
 """Pack the built game into ONE html file that runs by double-clicking it (no server, no installation).
 npm run build && python tools/make_download.py        -> download/packet-squadron.html and a .zip of it
-The models and pictures travel inside the file as data addresses; two small hooks hand them to the game."""
+The models, pictures and songs travel inside the file as data addresses; small hooks hand them to the game."""
 import base64
 import json
 import os
@@ -44,9 +44,14 @@ def main():
     folder = os.path.join(DIST, 'assets', 'portraits')
     for name in sorted(os.listdir(folder)):
         pictures['assets/portraits/' + name] = data('image/png', read('assets', 'portraits', name))
+    songs = {}
+    folder = os.path.join(DIST, 'assets', 'music')
+    for name in sorted(os.listdir(folder)):
+        songs[name[:-4]] = data('audio/mpeg', read('assets', 'music', name))
 
     hooks = """(() => {
   const models = %s, pictures = %s;
+  window.psMusic = %s;
   const real = window.fetch.bind(window);
   window.fetch = (what, how) => what === 'assets/models/manifest.json'
     ? Promise.resolve(new Response(JSON.stringify(models), { headers: { 'Content-Type': 'application/json' } }))
@@ -55,7 +60,8 @@ def main():
   Object.defineProperty(HTMLImageElement.prototype, 'src', {
     configurable: true, get: src.get, set(value) { src.set.call(this, pictures[value] ?? value); },
   });
-})();""" % (json.dumps(models, separators=(',', ':')), json.dumps(pictures, separators=(',', ':')))
+})();""" % (json.dumps(models, separators=(',', ':')), json.dumps(pictures, separators=(',', ':')),
+              json.dumps(songs, separators=(',', ':')))
 
     page = re.sub(r'\s*<script type="module"[^>]*></script>', '', page)
     page = re.sub(r'\s*<link rel="modulepreload"[^>]*>', '', page)
@@ -72,8 +78,8 @@ def main():
         f.write(page)
     with zipfile.ZipFile(os.path.join(OUT, NAME + '.zip'), 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         z.write(html, NAME + '.html')
-    print('%s: %.1f MB, zipped %.1f MB (%d models, %d pictures)' % (html, os.path.getsize(html) / 1e6,
-          os.path.getsize(os.path.join(OUT, NAME + '.zip')) / 1e6, len(models), len(pictures)))
+    print('%s: %.1f MB, zipped %.1f MB (%d models, %d pictures, %d songs)' % (html, os.path.getsize(html) / 1e6,
+          os.path.getsize(os.path.join(OUT, NAME + '.zip')) / 1e6, len(models), len(pictures), len(songs)))
 
 
 if __name__ == '__main__':
