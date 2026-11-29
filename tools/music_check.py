@@ -65,7 +65,8 @@ with sync_playwright() as p:
     page.goto(URL + "compare.html")
     for mood, region in [("menu", "israel"), ("flight", "israel"), ("combat", "israel"), ("boss", "japan"),
                          ("calm", "london"), ("flight", "egypt"), ("flight", "france"), ("flight", "london"),
-                         ("flight", "usa"), ("flight", "japan")]:
+                         ("flight", "usa"), ("flight", "japan"), ("flight", "dubai"), ("flight", "sydney"),
+                         ("flight", "rome"), ("combat", "rome")]:
         r = page.evaluate(RENDER, [mood, region, seconds])
         name = f"{mood}_{region}.wav"
         wav(os.path.join(out, name), r["rate"], base64.b64decode(r["pcm"]))

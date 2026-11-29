@@ -288,7 +288,7 @@ export const STORY: Record<string, StoryEntry> = {
   'rome-aqueduct': { at: AQ(-1000, 220), place: 'אמת המים',
     task: { type: 'course', rings: [AQ(-300, 90), AQ(150, 90), AQ(550, 90), AQ(950, 90), AQ(1350, 90), AQ(1800, 90)],
       labels: ['מקור המים', 'קשת 2', 'קשת 4', 'קשת 5', 'קשת 7', 'אל העיר'] },
-    brief: [['mechanic', 'כמו המים באמה, גם חבילות זורמות בדרך קבועה.'], ['mechanic', 'טוסו לאורך הקשתות, טבעת אחרי טבעת.']],
+    brief: [['mechanic', 'כמו המים באמה, גם חבילה עוברת קטע אחרי קטע עד היעד.'], ['mechanic', 'טוסו לאורך הקשתות, טבעת אחרי טבעת.']],
     win: [['mechanic', 'הגעתם לעיר, בדיוק כמו המים!']] },
   'rome-stunt': { at: [1300, 220, -1700], place: 'שבע הגבעות', task: { type: 'course', timed: true, rings: circle(150, -3000, 900, 8, 110) },
     brief: [['wingman', 'מסלול פעלולים סביב שבע הגבעות.'], ['wingman', 'השעון רץ מהטבעת הראשונה.']], win: [['wingman', 'סיבוב מושלם!']] },
@@ -375,7 +375,7 @@ export const REGION_STORY: Record<RegionId, RegionStory> = {
   dubai: {
     title: 'אזור בונוס',
     arrive: [['radio', 'ברוכים הבאים לדובאי, אזור בונוס.'], ['radio', 'כאן אין שיעור חדש: רק משימות, קלפים ואתרים.']],
-    cards: [{ id: 'dubai-1', at: [-3000, 120, 1300], hint: 'מעל האי דקל', lesson: 'l17' },
+    cards: [{ id: 'dubai-1', at: [-4900, 120, -400], hint: 'מערבית לאי דקל', lesson: 'l17' },
       { id: 'dubai-2', at: [2900, 140, 800], hint: 'בין הדיונות', lesson: 'l18' },
       { id: 'dubai-3', at: [-1900, 160, -2900], hint: 'ליד חוף העיר', lesson: 'l19' }],
     album: [

@@ -16,17 +16,26 @@ export interface Progress {
   seen: string[];            // story moments already told (intro, arrivals, hand-overs, ending)
   upgrades: Levels;          // bought in the hangar (sim/upgrades.ts); a save without them has none
   iff: string[];             // battles finished with every friend and foe told apart (paid once each)
+  pilot: { sign: number; number: number } | null;   // call sign (sim/pilotCode.ts) and number, for the classmates board
   v: number;                 // 2 = the open world
 }
 
 const KEY = 'ps-progress';
 const VERSION = 2;
 const fresh = (): Progress => ({ done: {}, open: false, assist: 'easy', paint: null, plane: 'plane_trainer', low: null,
-  credits: 0, cards: [], album: [], best: {}, medals: {}, seen: [], upgrades: {}, iff: [], v: VERSION });
+  credits: 0, cards: [], album: [], best: {}, medals: {}, seen: [], upgrades: {}, iff: [], pilot: null, v: VERSION });
 
 /** Saves from before the six chapters used one flag per step. */
 const OLD: Record<string, string> = { school: 'israel-school', lesson17: 'israel-lesson', gates: 'israel-game',
   strike: 'israel-raid', sea: 'israel-sea', egypt: 'egypt-tour', london: 'london-tour' };
+
+/** A call sign and number from the save, or none when it is missing or broken. */
+function pilotOf(v: unknown): Progress['pilot'] {
+  const p = v as { sign?: unknown; number?: unknown } | null;
+  const sign = Number(p?.sign), number = Number(p?.number);
+  return Number.isInteger(sign) && sign >= 0 && sign < 32 && Number.isInteger(number) && number >= 1 && number <= 99
+    ? { sign, number } : null;
+}
 
 const strings = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []);
 
@@ -49,7 +58,7 @@ export function load(): Progress {
       best: typeof saved.best === 'object' && saved.best ? saved.best : {},
       medals: typeof saved.medals === 'object' && saved.medals ? saved.medals : {},
       seen: old && Object.keys(done).length ? ['intro'] : strings(saved.seen), upgrades: cleanLevels(saved.upgrades),
-      iff: strings(saved.iff), v: VERSION };
+      iff: strings(saved.iff), pilot: pilotOf(saved.pilot), v: VERSION };
   } catch {
     return fresh();
   }

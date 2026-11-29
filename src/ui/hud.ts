@@ -95,6 +95,18 @@ export class Hud {
     this.marker(s, this.goal ? this.goal.pos : this.target(s, m, combat), camera, this.goal?.label ?? '');
     this.drawMap(s, m, combat);
     this.combat(s, camera, combat);
+    this.declutter();
+  }
+
+  /** The lock box already tells its target's distance: when the goal marker sits on the same spot, its words step aside. */
+  private declutter(): void {
+    const at = (el: HTMLElement) => {
+      const m = /translate\(([-\d.]+)px, ([-\d.]+)px\)/.exec(el.style.transform);
+      return m ? [Number(m[1]), Number(m[2])] : null;
+    };
+    const lock = $('lock'), mark = $('marker');
+    const a = !lock.hidden && !$('combat').hidden ? at(lock) : null, b = !mark.hidden ? at(mark) : null;
+    mark.classList.toggle('quiet', !!a && !!b && Math.abs(a[0]! - b[0]!) < 110 && Math.abs(a[1]! - b[1]!) < 80);
   }
 
   /** Place an element on a world point; false (and hidden) when it is behind or off the screen. */

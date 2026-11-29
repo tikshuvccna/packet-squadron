@@ -4,7 +4,7 @@ art/out
 art/codex_logs
 art/refs
 download
-incoming
+/incoming
 __pycache__
 tmp/
 *.log

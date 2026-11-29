@@ -331,6 +331,7 @@ body.touch #gate-table { top: auto; bottom: 300px; right: 8px; font-size: .68rem
   font-weight: 800; color: var(--amber); text-shadow: 0 1px 4px #000; white-space: nowrap; }
 #marker em:empty { display: none; }
 #marker.off em { display: none; }
+#marker.quiet span, #marker.quiet em { display: none; }
 /* off the screen: an arrow that points the way */
 #marker.off i { border: 0; border-radius: 0; background: none; width: 0; height: 0; left: -13px; top: -12px; box-shadow: none;
   border-left: 13px solid transparent; border-right: 13px solid transparent; border-bottom: 24px solid var(--amber);
@@ -514,6 +515,28 @@ body.touch #triggers.drop button[data-weapon=bomb] { height: 68px; width: 78px; 
 .a-row .medal.gold { background: #d9a62a; color: #1b1206; }
 .a-row .medal.silver { background: #c4ccd6; color: #1b2430; }
 .a-row .medal.bronze { background: #b07a4a; color: #1b1206; }
+/* the classmates board, under the album */
+#h-compare { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid #ffffff18; padding-top: 10px; }
+#h-compare .c-head { color: var(--amber); font-size: 1rem; }
+.c-who, .c-code, .c-paste { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.c-who small { color: var(--dim); font-size: .8rem; }
+#h-compare select, #h-compare input { background: #0b1626; color: var(--ink); border: 1px solid #ffffff30; border-radius: 8px;
+  padding: 6px 8px; font: inherit; font-size: .85rem; min-width: 0; }
+.c-who input { width: 4.2em; }
+.c-paste input { flex: 1 1 12em; font-family: ui-monospace, Consolas, monospace; }
+.c-code code { flex: 1 1 auto; background: #f4efe4; color: #1b2430; border-radius: 8px; padding: 6px 8px; font-weight: 700;
+  font-size: .86rem; letter-spacing: .04em; overflow-wrap: anywhere; user-select: all; text-align: left; }
+.c-mine, .c-empty { color: var(--dim); font-size: .8rem; line-height: 1.4; }
+.c-say { font-size: .82rem; min-height: 1.1em; }
+.c-say.ok { color: #6ee7a0; }
+.c-say.no { color: #ffb83d; }
+.c-rows { display: flex; flex-direction: column; gap: 4px; }
+.c-row { display: flex; gap: 8px; align-items: center; background: #ffffff0c; border-radius: 8px; padding: 5px 8px; font-size: .82rem; }
+.c-row b { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.c-row .c-val { flex: 1 1 auto; color: var(--dim); }
+.c-row.me { outline: 2px solid #45d2ff88; }
+.c-row .c-badge { color: var(--amber); font-size: .74rem; white-space: nowrap; }
+.c-row .c-del { padding: 2px 8px; min-height: 0; font-size: .8rem; }
 
 /* a tall phone: the station on top, the panel as a sheet under it, the buttons at the bottom */
 @media (orientation: portrait) and (min-height: 461px) {

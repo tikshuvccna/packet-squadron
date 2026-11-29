@@ -11,6 +11,7 @@ import { arms, buy, level, MAX_LEVEL, nextPrice, tunedLoad, tunedParams, UPGRADE
 import { regionsOpen } from '../sim/world';
 import type { HangarScene, Station } from '../world/hangarScene';
 import { STATIONS } from '../world/hangarScene';
+import { CompareBoard } from './compare';
 import { $ } from './hud';
 
 export interface HangarHost {
@@ -45,9 +46,11 @@ export class HangarMenu {
   station: Station = 'home';
   private picked: RegionId;
   private flash: string | null = null;
+  private compare: CompareBoard;
 
   constructor(private room: HangarScene, private host: HangarHost) {
     this.picked = host.region;
+    this.compare = new CompareBoard(host);
     for (const b of document.querySelectorAll<HTMLButtonElement>('#stations button')) {
       b.onclick = () => {
         const s = b.dataset['station'] as Station;
@@ -142,6 +145,7 @@ export class HangarMenu {
     this.stats();
     this.regions();
     this.album();
+    this.compare.render($('h-compare'));
     this.drawBrief();
     this.drawPhotos();
     const open = regionsOpen(p.done, p.open);

@@ -72,6 +72,17 @@ function novice(kind: MissionKind, id: RegionId = 'israel') {
   return { m, s, c, controlled };
 }
 
+describe('easy help toward a goal that stays close behind', () => {
+  it('turns back after a few seconds without steering, and not before', () => {
+    const s = spawnInAir(0, 500, 0, 0);
+    const behind = () => s.pos.clone().setZ(s.pos.z + 300);
+    for (let i = 0; i < 120 * 5; i++) step(s, idle, TRAINER, 'easy', H, behind());
+    expect(angles(s.quat).heading).toBeCloseTo(0, 1);
+    for (let i = 0; i < 120 * 6; i++) step(s, idle, TRAINER, 'easy', H, behind());
+    expect(Math.abs(angles(s.quat).heading)).toBeGreaterThan(0.8);
+  });
+});
+
 describe('easy missiles', () => {
   it('are not wasted when there is nothing ahead, and fly to a target when there is', () => {
     const c = createCombat(), s = spawnInAir(0, 500, 0, 0);

@@ -228,8 +228,9 @@ function easyAir(s: FlightState, c: Controls, p: PlaneParams, dt: number, a: { h
   if (aim) {
     const dx = aim.x - s.pos.x, dz = aim.z - s.pos.z, flat = Math.hypot(dx, dz);
     const err = wrap(Math.atan2(-dx, -dz) - heading);
-    // a goal ahead is helped at once; after a moment with no steering the plane also turns back to a goal behind
-    const lost = s.idle > 3 && flat > 450;
+    // a goal ahead is helped at once; after a moment with no steering the plane also turns back to a goal behind,
+    // and after a longer one even to a goal that stays close behind (drones that follow)
+    const lost = (s.idle > 3 && flat > 450) || s.idle > 7;
     if ((Math.abs(err) < 1 || lost) && flat > 60) {
       if (Math.abs(roll) < 0.1) roll = clamp(-err * 1.8, -0.7, 0.7);
       if (Math.abs(lift) < 0.1) lift = clamp(Math.atan2(aim.y - s.pos.y, Math.max(150, flat)) / 0.28, -1, 1);
