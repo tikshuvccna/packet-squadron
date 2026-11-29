@@ -104,7 +104,7 @@
           <div class="group" id="assist">
             <button data-assist="easy">קל (מומלץ)<small>המראה ונחיתה לבד, מצלמה רגועה</small></button>
             <button data-assist="beginner">רגיל<small>ממריאים ונוחתים בעצמכם</small></button>
-            <button data-assist="pro">טייס<small>שליטה מלאה, גם להתהפך</small></button>
+            <button data-assist="pro">מתקדם<small>שליטה מלאה: גלגולים ולולאות</small></button>
           </div>
           <label class="check"><input type="checkbox" id="invert"> חץ למטה מרים את האף (כמו במטוס אמיתי)</label>
           <label class="check"><input type="checkbox" id="music"> מוזיקה</label>
@@ -125,7 +125,16 @@
         <button data-station="radio" title="קשר"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M7 9l10-6M7 15h4"/><circle cx="16" cy="15" r="2.5"/></svg><span>קשר</span></button>
         <button data-station="photo" title="אלבום"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg><span>אלבום</span></button>
       </nav>
-      <button id="fly" class="primary">להמריא<small id="fly-note"></small></button>
+      <div id="takeoff">
+        <div class="modes" role="group" aria-label="מצב טיסה">
+          <span>איך טסים?</span>
+          <button data-assist="easy">קל</button>
+          <button data-assist="beginner">רגיל</button>
+          <button data-assist="pro">מתקדם</button>
+          <small class="mode-note"></small>
+        </div>
+        <button id="fly" class="primary">להמריא<small id="fly-note"></small></button>
+      </div>
     </div>
   </div>
 
@@ -153,6 +162,13 @@
     <div class="panel small">
       <h2>עצרנו</h2>
       <button id="resume" class="primary">להמשיך לטוס</button>
+      <div class="modes" role="group" aria-label="מצב טיסה">
+        <span>מצב טיסה</span>
+        <button data-assist="easy">קל</button>
+        <button data-assist="beginner">רגיל</button>
+        <button data-assist="pro">מתקדם</button>
+        <small class="mode-note"></small>
+      </div>
       <button id="to-base">חזרה למסלול</button>
       <button id="to-menu">לתפריט</button>
     </div>

@@ -172,6 +172,14 @@ export function step(s: FlightState, c: Controls, p: PlaneParams, assist: Assist
         s.quat.premultiply(_q.setFromAxisAngle(axis.normalize(), (1 - s.speed / p.stall) * 1.6 * dt));
       }
     }
+    // stay inside the map: past the border the nose is brought round toward home
+    if (Math.max(Math.abs(s.pos.x), Math.abs(s.pos.z)) > HALF - 1200) {
+      const err = wrap(Math.atan2(s.pos.x, s.pos.z) - angles(s.quat).heading);
+      if (Math.abs(err) > 0.5) {
+        s.quat.premultiply(_q.setFromAxisAngle(Y, clamp(err, -1, 1) * 0.6 * dt));
+        s.warning = 'edge';
+      }
+    }
     s.quat.normalize();
   }
 
@@ -214,7 +222,7 @@ export function step(s: FlightState, c: Controls, p: PlaneParams, assist: Assist
   }
 }
 
-export const EASY = { slow: 46, fast: 92, floor: 42, ceiling: 850, bank: 0.45, turn: 0.45 };
+export const EASY = { slow: 46, fast: 140, battle: 105, floor: 42, ceiling: 850, bank: 0.45, turn: 0.55 };
 
 /** Flying made simple: left and right turn, up and down climb and descend, letting go flies level. The speed holds
  *  itself, and the ground, buildings and the sea cannot be hit. */
@@ -222,7 +230,7 @@ function easyAir(s: FlightState, c: Controls, p: PlaneParams, dt: number, a: { h
   aim?: Vector3): void {
   let { heading, pitch, bank } = a;
   let roll = c.roll, lift = c.pitch;
-  const fast = p.easy?.fast ?? EASY.fast, accel = p.easy?.accel ?? 14, turn = p.easy?.turn ?? EASY.turn;
+  const fast = p.easy?.fast ?? EASY.fast, accel = p.easy?.accel ?? 18, turn = p.easy?.turn ?? EASY.turn;
   s.warning = '';
   s.idle = Math.abs(roll) < 0.1 && Math.abs(lift) < 0.1 ? s.idle + dt : 0;
   if (aim) {

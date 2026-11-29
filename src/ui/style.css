@@ -482,6 +482,15 @@ body.touch #triggers.drop button[data-weapon=bomb] { height: 68px; width: 78px; 
   flex-direction: column; align-items: center; box-shadow: 0 6px 24px #ffb83d55; }
 #fly small { font-size: .78rem; font-weight: 600; color: #3b2a10; max-width: 260px; }
 #fly:hover { filter: brightness(1.08); }
+#takeoff { flex: 0 0 auto; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+/* the flying mode: three buttons and one line that says what the chosen one means */
+.modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; background: #0b1a2bd9; border: 1px solid #ffffff1f;
+  border-radius: 14px; padding: 6px; }
+.modes > span { grid-column: 1 / -1; font-size: .76rem; font-weight: 700; color: var(--amber); text-align: center; }
+.modes button { padding: 6px 4px; font-size: .88rem; font-weight: 700; min-height: 0; margin: 0; }
+.modes button.on { background: #1c5d86; border-color: var(--cyan); color: #fff; }
+.modes small { grid-column: 1 / -1; font-size: .72rem; color: var(--dim); text-align: center; line-height: 1.3; }
+#takeoff .modes { max-width: 260px; }
 
 /* the workshop */
 .shop { display: flex; flex-direction: column; gap: 8px; }
@@ -554,6 +563,8 @@ body.touch #triggers.drop button[data-weapon=bomb] { height: 68px; width: 78px; 
   #stations span { font-size: .66rem; }
   #stations svg { width: 21px; height: 21px; }
   #fly { min-width: 0; width: 100%; font-size: 1.3rem; padding: 10px; }
+  #takeoff .modes { max-width: none; }
+  .modes > span, #takeoff .modes small { display: none; }
 }
 /* a phone on its side: little height, so the panel goes beside and everything is smaller */
 @media (max-height: 460px) {
@@ -573,6 +584,14 @@ body.touch #triggers.drop button[data-weapon=bomb] { height: 68px; width: 78px; 
   #h-dock { flex-direction: column; align-items: stretch; gap: 5px; }
   #fly { min-width: 0; font-size: 1.1rem; padding: 6px 10px; }
   #fly small { font-size: .7rem; }
+  #takeoff { flex-direction: row; gap: 5px; }
+  #takeoff .modes { flex: 1 1 auto; max-width: none; padding: 3px; border-radius: 10px; align-content: center; }
+  #takeoff .modes > span, #takeoff .modes small { display: none; }
+  #takeoff .modes button { padding: 4px 2px; font-size: .74rem; }
+  #takeoff #fly { flex: 0 0 auto; }
+  #takeoff #fly small { max-width: 110px; }
+  #pause .panel { max-height: 100%; overflow: auto; }
+  #pause .modes small { display: none; }
   .item { padding: 6px 9px; }
   .item .buy { min-width: 90px; padding: 6px 8px; }
 }

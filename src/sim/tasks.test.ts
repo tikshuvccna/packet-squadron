@@ -6,6 +6,7 @@ import { angles, EASY, spawnInAir, step, TRAINER, type Assist, type Controls } f
 import { autopilot, autoWeapons, newPilot } from './autopilot';
 import type { Mission } from './mission';
 import { STORY } from './story';
+import { battleParams } from './easy';
 import { autoRoute, createTask, dropReady, LANE_X, needsCombat, place, stepTask, surface, taskAim, taskMarker, taskPilot, taskRestart, taskText,
   TOUCHDOWN_Z, type CarrierTask, type Task } from './tasks';
 import { CARRIER, groundAt, HALF, heightAt, hitsObstacle, setRegion } from './terrain';
@@ -75,7 +76,7 @@ function novice(id: string, assist: Assist = 'easy') {
     prev.copy(s.pos);
     // the carrier's landing flies itself in easy mode, with the player's left and right on top
     const flown = taskPilot(t, s, TRAINER, controls);
-    step(s, flown ?? controls, TRAINER, flown ? 'beginner' : assist, H, flown ? undefined : taskAim(t, s.pos, c));
+    step(s, flown ?? controls, c && alive(c).length ? battleParams(TRAINER) : TRAINER, flown ? 'beginner' : assist, H, flown ? undefined : taskAim(t, s.pos, c));
     let drop = false;
     if (c) {
       const enemy = alive(c).sort((a, b) => s.pos.distanceToSquared(a.pos) - s.pos.distanceToSquared(b.pos))[0];

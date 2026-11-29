@@ -89,7 +89,7 @@ export function createTask(id: string, assist: Assist): Task {
         : ringsAlong(spec.rings.map(place), ring, spec.labels);
       const timed = spec.type === 'course' && !!spec.timed;
       return { ...base, type: 'course', rings, labels: rings.map((r) => r.label), next: 0, timed, clock: null,
-        par: Math.round(length(rings.map((r) => r.pos)) / 68 + 3), medal: null };
+        par: Math.round(length(rings.map((r) => r.pos)) / 90 + 3), medal: null };
     }
     case 'waves':
       return { ...base, type: 'waves', waves: spec.waves ?? wavesFor(spec.from ?? 'raid'), wave: 0 };

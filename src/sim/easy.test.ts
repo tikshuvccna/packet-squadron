@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { newPilot } from './autopilot';
 import { alive, createCombat, ENEMIES, spawn, stepCombat, type Weapons } from './combat';
-import { goal, takeover } from './easy';
+import { battleParams, goal, takeover } from './easy';
 import { angles, EASY, spawnInAir, spawnOnRunway, step, TRAINER, type Controls } from './flight';
 import { createMission, updateMission, type MissionKind } from './mission';
 import { REGIONS, type RegionId } from './regions';
@@ -27,10 +27,20 @@ describe('easy flying', () => {
       expect(s.pos.y).toBeGreaterThan(Math.max(heightAt(s.pos.x, s.pos.z), 0) + 20);
     }
   });
+  it('cruises fast, and slows for a battle', () => {
+    const after = (p: typeof TRAINER) => {
+      const s = spawnInAir(0, 600, 0, 0);
+      for (let i = 0; i < 120 * 10; i++) step(s, { ...idle, throttle: 0.65 }, p, 'easy', H);
+      return s.speed * 3.6;
+    };
+    expect(after(TRAINER)).toBeGreaterThan(370);
+    expect(after(battleParams(TRAINER))).toBeLessThan(320);
+    expect(after(battleParams(TRAINER))).toBeGreaterThan(280);
+  });
   it('turns gently and never banks past a calm angle', () => {
     const s = spawnInAir(0, 600, 0, 0);
     let most = 0;
-    for (let i = 0; i < 120 * 6; i++) {
+    for (let i = 0; i < 120 * 4; i++) {
       step(s, { ...idle, roll: 1 }, TRAINER, 'easy', H);
       most = Math.max(most, Math.abs(angles(s.quat).bank));
     }

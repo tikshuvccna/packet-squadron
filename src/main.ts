@@ -10,7 +10,7 @@ import { OpenWorld, type Host } from './play/openWorld';
 import * as store from './progress';
 import { autopilot, autoWeapons, newPilot } from './sim/autopilot';
 import { alive, createCombat, createIff, ENEMIES, refit, stepCombat, type Combat, type Weapons } from './sim/combat';
-import { goal, takeover, type Phase } from './sim/easy';
+import { battleParams, goal, takeover, type Phase } from './sim/easy';
 import { angles, setAngles, spawnInAir, spawnOnRunway, step, type Assist, type Controls, type PlaneParams } from './sim/flight';
 import { createGates, explain, finished, RING_RADIUS, startPoint, stepGates, type GateGame, type Gates, type Level } from './sim/gates';
 import { passMark } from './sim/games';
@@ -115,6 +115,10 @@ let assist: Assist = (query.get('assist') as Assist | null) ?? (auto ? 'beginner
 let helping: Phase | null = null;
 const EASY_RING = 55, EASY_GATE = 1.45;
 const LEVEL_NAME: Record<Level, string> = { 1: 'קל', 2: 'בינוני', 3: 'קשה' };
+const MODE_NOTE: Record<Assist, string> = {
+  easy: 'המטוס ממריא ונוחת לבד, בלי התרסקויות', beginner: 'ממריאים ונוחתים בעצמכם',
+  pro: 'שליטה מלאה: גלגולים, לולאות וטיסה הפוכה',
+};
 /** away: the open world goes on under a lesson, a mini-game, a card or the map, but nothing moves. */
 let mode: 'menu' | 'fly' | 'pause' | 'crash' | 'over' | 'away' = 'menu';
 let state = spawnOnRunway({ ...PLANES[0]!.params, gearHeight: 1.85 });
@@ -170,7 +174,7 @@ function respawn(): void {
 }
 
 /** In the air at `at`, nose toward `toward`, wheels up. */
-function spawnAir(at: Vector3, toward: Vector3, speed = 70): void {
+function spawnAir(at: Vector3, toward: Vector3, speed = 90): void {
   const heading = Math.atan2(-(toward.x - at.x), -(toward.z - at.z));
   state = spawnInAir(at.x, at.y, at.z, heading, speed);
   input.throttle = 0.6;
@@ -269,6 +273,9 @@ function taskAimFor(id: string, from: Vector3): Vector3 {
   return taskAim(createTask(id, assist), from, null) ?? from.clone().add(new Vector3(0, 0, -500));
 }
 
+/** The ring games start slower than free flight, so there is time to read the labels (W still speeds up). */
+const gateThrottle = () => (assist === 'easy' ? 0.3 : 0.45);
+
 function startGates(game: GateGame): void {
   combat = null;
   combatView.clear();
@@ -278,14 +285,14 @@ function startGates(game: GateGame): void {
   const at = startPoint();
   if (playingWorld) {
     // the open world goes on around the mini-game: only the plane moves to the start
-    spawnAir(at, at.clone().add(new Vector3(0, 0, -100)));
-    input.throttle = 0.45;
+    spawnAir(at, at.clone().add(new Vector3(0, 0, -100)), 75);
+    input.throttle = gateThrottle();
   } else {
     mission = createMission('school');
     mission.stage = 'done';            // no route rings and no marker: the labels are the only guide
     respawn();
-    state = spawnInAir(at.x, at.y, at.z, 0, 70);
-    input.throttle = 0.45;
+    state = spawnInAir(at.x, at.y, at.z, 0, 75);
+    input.throttle = gateThrottle();
     input.gearDown = false;
   }
   setMode('fly');
@@ -629,17 +636,34 @@ for (const b of document.querySelectorAll<HTMLButtonElement>('#buttons [data-cmd
 const brake = $('brake');
 brake.onpointerdown = () => (input.brakeTouch = true);
 brake.onpointerup = brake.onpointercancel = brake.onpointerleave = () => (input.brakeTouch = false);
-for (const b of document.querySelectorAll<HTMLButtonElement>('#assist button')) {
-  b.classList.toggle('on', b.dataset['assist'] === assist);
+/** The flying mode is chosen beside the take-off button, on the pause screen or at the radio: all three agree. */
+function showAssist(): void {
+  for (const b of document.querySelectorAll<HTMLButtonElement>('button[data-assist]')) {
+    const on = b.dataset['assist'] === assist;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', String(on));
+  }
+  for (const note of document.querySelectorAll('.mode-note')) note.textContent = MODE_NOTE[assist];
+}
+for (const b of document.querySelectorAll<HTMLButtonElement>('button[data-assist]')) {
   b.onclick = () => {
+    const was = assist;
     assist = b.dataset['assist'] as Assist;
     progress.assist = assist;
     store.save(progress);
-    document.querySelectorAll('#assist button').forEach((o) => o.classList.toggle('on', o === b));
+    b.blur();
+    sound.sfx('click');
+    showAssist();
+    // changed in the air, out of easy mode: wheels up and enough power, as easy mode looked after both
+    if (mode === 'pause' && was === 'easy' && assist !== 'easy' && !state.onGround) {
+      input.gearDown = false;
+      input.throttle = Math.max(input.throttle, 0.7);
+    }
     // the plane's speed bar shows the speed of the chosen handling
     menu.render();
   };
 }
+showAssist();
 for (const b of $('levels').querySelectorAll<HTMLButtonElement>('button')) {
   b.onclick = () => {
     level = Number(b.dataset['level']) as Level;
@@ -757,7 +781,7 @@ function simulate(dt: number): void {
         input.gearDown = controls.gearDown;
       } else {
         if (helping === 'takeoff') {
-          input.throttle = 0.5;
+          input.throttle = 0.65;
           input.gearDown = false;
           hud.toast('עכשיו אתם הטייסים: חצים לפנות ולעלות', 3.5);
         }
@@ -765,7 +789,8 @@ function simulate(dt: number): void {
       }
       helping = help?.phase ?? null;
     }
-    step(state, controls, params, physics, h, aim);
+    const fighting = physics === 'easy' && !!combat && alive(combat).length > 0;
+    step(state, controls, fighting ? battleParams(params) : params, physics, h, aim);
     if (gates && stepGates(gates, before, state.pos, RING_RADIUS * gateView.scale)) {
       const passed = gates.stations[gates.next - 1]!;
       const right = gates.last !== 'miss' && !!gates.last?.ok;
@@ -799,7 +824,13 @@ function simulate(dt: number): void {
       sound.sfx('ring');
       hud.toast(`עברתם ${mission.next} מתוך ${mission.rings.length}`, 1.4);
     }
-    if (event === 'airborne') hud.toast('המראה מעולה!');
+    if (event === 'airborne') {
+      if (assist !== 'pro') hud.toast('המראה מעולה!');
+      else {
+        hud.toast(touch ? 'מצב מתקדם: סטיק לצד מגלגל את המטוס, ומשיכה ארוכה למעלה עושה לולאה'
+          : 'מצב מתקדם: החזיקו ← או → לגלגול, והחזיקו ↑ בגובה ללולאה', 6);
+      }
+    }
     if (event === 'rings-done') {
       sound.sfx('success');
       hud.toast('עברתם בכל הטבעות!');
@@ -936,8 +967,9 @@ function placeCamera(dt: number): void {
       camera.up.set(0, 1, 0).applyQuaternion(camQuat);
       camera.lookAt(new Vector3(0, 1.6, -14 * back).applyQuaternion(camQuat).add(state.pos));
     }
-    // a steady field of view in easy mode: no stretching with speed
-    camera.fov = (calm ? 56 : 58 + Math.min(18, Math.max(0, state.speed - 35) * 0.16)) + (innerHeight > innerWidth ? 14 : 0);
+    // the view widens with speed; in easy mode only a little, and only when flying fast
+    const wider = calm ? Math.min(10, Math.max(0, state.speed - 70) * 0.13) : Math.min(18, Math.max(0, state.speed - 35) * 0.16);
+    camera.fov = (calm ? 56 : 58) + wider + (innerHeight > innerWidth ? 14 : 0);
   }
   // in the cockpit the horizon sits above the middle, leaving room for the instrument panel
   if (cameraMode === 2 && mode !== 'menu' && mode !== 'crash') {
@@ -1037,7 +1069,7 @@ function frame(now: number): void {
     if (!playingWorld) hud.marks = [];
     hud.update(state, mission, camera, input.gearDown, input.throttle, params.gearHeight, dt, combat);
     keys.update((code) => input.pressed(code), input.invert, !!combat || (playingWorld && world.dropping), assist === 'easy',
-      { rockets: !!combat?.arms.rockets, flares: !!combat?.arms.flares });
+      { rockets: !!combat?.arms.rockets, flares: !!combat?.arms.flares }, assist === 'pro');
     keys.hint(state, mission, combat, params, input.invert, input.gearDown, assist === 'easy', playingWorld ? world.hint(state) : null);
     if (state.warning && state.warning !== warned) sound.sfx('warn');
     warned = state.warning;

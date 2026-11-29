@@ -3,7 +3,7 @@
 import type { Vector3 } from 'three';
 import { autopilot, type Pilot } from './autopilot';
 import { alive, type Combat } from './combat';
-import type { Controls, FlightState, PlaneParams } from './flight';
+import { EASY, type Controls, type FlightState, type PlaneParams } from './flight';
 import type { Mission } from './mission';
 
 export type Phase = 'takeoff' | 'landing';
@@ -14,6 +14,13 @@ export function takeover(pilot: Pilot, s: FlightState, m: Mission, p: PlaneParam
   const phase: Phase | null = m.stage === 'throttle' || m.stage === 'takeoff' || m.stage === 'gear' ? 'takeoff'
     : m.stage === 'return' || m.stage === 'rollout' || (m.stage === 'done' && s.onGround && s.speed > 0) ? 'landing' : null;
   return phase ? { controls: autopilot(pilot, s, m, p, combat), phase } : null;
+}
+
+/** In a battle easy mode holds a lower top speed, so a beginner can keep drones in the sight. The engine upgrade
+ *  still counts. */
+export function battleParams(p: PlaneParams): PlaneParams {
+  const e = p.easy ?? { fast: EASY.fast, accel: 18, turn: EASY.turn };
+  return { ...p, easy: { ...e, fast: EASY.battle + (e.fast - EASY.fast) } };
 }
 
 /** What the nose may drift toward when the player is not steering. */

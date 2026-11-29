@@ -40,6 +40,15 @@ const rows = (invert: boolean): Row[] => [
   { codes: ['KeyH'], caps: ['H'], label: 'הסתרת המקשים' },
 ];
 
+/** Advanced mode: the same keys, named for what they do when nothing holds the aircraft level. */
+const proRows = (invert: boolean): Row[] => rows(invert).flatMap((r): Row[] => {
+  if (r.codes[0] === 'ArrowRight') {
+    return [{ ...r, label: 'גלגול (להחזיק: סיבוב שלם)' }, { codes: ['KeyD', 'KeyA'], caps: ['D', 'A'], label: 'היגוי ימינה / שמאלה' }];
+  }
+  if (r.label.startsWith('אף למעלה')) return [{ ...r, label: 'אף למעלה (להחזיק: לולאה)' }];
+  return [r];
+});
+
 export class Keys {
   private shown = ''; // what the panel was built for
   private prompt = '';
@@ -61,13 +70,13 @@ export class Keys {
 
   /** have: the upgrades that add a key (rockets, flares). */
   update(pressed: (code: string) => boolean, invert: boolean, combat: boolean, easy: boolean,
-    have: { rockets: boolean; flares: boolean } = { rockets: false, flares: false }): void {
+    have: { rockets: boolean; flares: boolean } = { rockets: false, flares: false }, pro = false): void {
     const panel = $('keyhelp');
     panel.hidden = !this.visible;
-    const want = `${invert}${combat}${easy}${have.rockets}${have.flares}`;
+    const want = `${invert}${combat}${easy}${pro}${have.rockets}${have.flares}`;
     if (this.shown !== want) {
       this.shown = want;
-      panel.innerHTML = '<b>מקשים</b>' + (easy ? easyRows(invert) : rows(invert))
+      panel.innerHTML = '<b>מקשים</b>' + (easy ? easyRows : pro ? proRows : rows)(invert)
         .filter((r) => (combat || !r.combat) && (!r.need || have[r.need])).map((r) =>
         `<div><span>${r.caps.map((c, i) => `<kbd data-code="${r.codes[i] ?? r.codes[0]}">${c}</kbd>`).join('')}</span>`
         + `<i>${r.label}</i></div>`).join('');

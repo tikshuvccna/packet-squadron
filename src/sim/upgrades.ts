@@ -43,7 +43,7 @@ export function arms(levels: Levels = {}): Arms {
   const n = (id: UpgradeId) => level(levels, id);
   return {
     thrust: 1 + 0.12 * n('engine'), speed: 1 + 0.06 * n('engine'),
-    easyFast: EASY.fast + 7 * n('engine'), easyAccel: 14 + 6 * n('engine'),
+    easyFast: EASY.fast + 7 * n('engine'), easyAccel: 18 + 6 * n('engine'),
     hp: 1 + 0.2 * n('armour'),
     turn: 1 + 0.12 * n('agility'), easyTurn: EASY.turn * (1 + 0.16 * n('agility')),
     radar: 2200 + 500 * n('radar'), lock: 1 - 0.18 * n('radar'), map: 3600 + 1000 * n('radar'),
