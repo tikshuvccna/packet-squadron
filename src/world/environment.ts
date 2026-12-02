@@ -1,13 +1,15 @@
 /** Sky, sun, haze, water and clouds. */
 import {
-  Color, DirectionalLight, FogExp2, Group, HemisphereLight, Mesh, MeshStandardMaterial, PlaneGeometry, PMREMGenerator,
-  Scene, Sprite, SpriteMaterial, Vector2, Vector3, WebGLRenderer,
+  BackSide, Color, DirectionalLight, FogExp2, Group, HemisphereLight, Mesh, MeshStandardMaterial, PlaneGeometry,
+  PMREMGenerator, Scene, ShaderMaterial, SphereGeometry, Sprite, SpriteMaterial, Vector2, Vector3, WebGLRenderer,
 } from 'three';
 import { Sky } from 'three/examples/jsm/objects/Sky.js';
 import { DEAD_SEA, region, noise } from '../sim/terrain';
 import { cloudPuff, waterNormals } from './textures';
 
 export const SUN_DIR = new Vector3(-0.45, 0.62, 0.42).normalize();
+/** How strong the light is that stands in for the sun's disc (matched by eye and by pixels to the earlier look). */
+const SUN_DISC_LIGHT = 5.9;
 
 export class Environment {
   readonly sun = new DirectionalLight('#fff1d8', 2.7);
@@ -24,14 +26,52 @@ export class Environment {
     u['mieDirectionalG']!.value = 0.82;
     u['sunPosition']!.value.copy(SUN_DIR);
     if (u['cloudCoverage']) u['cloudCoverage'].value = 0;
+    // Mobile GPUs (Adreno/Mali) can return >1.0 from normalize() at the zenith, making acos() NaN in Three's Sky shader.
+    this.sky.material.fragmentShader = this.sky.material.fragmentShader
+      .replace('acos( max( 0.0, direction.y ) )', 'acos( clamp( direction.y, 0.0, 1.0 ) )')
+      .replace('acos( direction.y )', 'acos( clamp( direction.y, -1.0, 1.0 ) )');
 
-    const skyScene = new Scene();
-    skyScene.add(this.sky);
+    // Build scene.environment from a guaranteed-finite procedural sky dome instead of Three's Preetham Sky shader:
+    // on mobile GPUs, Preetham's extreme constants (1e14 * 1e-18) and un-clamped acos() poison the upper hemisphere
+    // of the FP16 PMREM cubemap with NaN/Inf, turning upward-facing surfaces (ground, plane top) pure black.
+    const envScene = new Scene();
+    const envGeo = new SphereGeometry(10, 24, 16);
+    const envMat = new ShaderMaterial({
+      side: BackSide,
+      depthWrite: false,
+      uniforms: { uSun: { value: SUN_DIR.clone() } },
+      vertexShader: /* glsl */`
+        varying vec3 vDir;
+        void main() {
+          vDir = normalize(position);
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }`,
+      fragmentShader: /* glsl */`
+        uniform vec3 uSun;
+        varying vec3 vDir;
+        void main() {
+          vec3 d = normalize(vDir);
+          float h = clamp(d.y, -1.0, 1.0);
+          vec3 sky = mix(vec3(0.78, 0.86, 0.94), vec3(0.28, 0.54, 0.85), pow(max(h, 0.0), 0.55));
+          vec3 ground = mix(vec3(0.55, 0.48, 0.37), vec3(0.30, 0.25, 0.19), clamp(-h * 2.0, 0.0, 1.0));
+          vec3 col = h >= 0.0 ? sky : mix(vec3(0.70, 0.74, 0.78), ground, clamp(-h * 6.0, 0.0, 1.0));
+          float sunHalo = pow(max(dot(d, uSun), 0.0), 8.0);
+          col += vec3(1.1, 0.95, 0.75) * sunHalo * smoothstep(-0.05, 0.15, h);
+          gl_FragColor = vec4(clamp(col, 0.0, 4.0), 1.0);
+        }`,
+    });
+    envScene.add(new Mesh(envGeo, envMat));
     const pmrem = new PMREMGenerator(renderer);
-    scene.environment = pmrem.fromScene(skyScene, 0, 1, 60000).texture;
+    scene.environment = pmrem.fromScene(envScene, 0, 0.1, 100).texture;
     scene.environmentIntensity = 0.45;
     pmrem.dispose();
+    envGeo.dispose();
+    envMat.dispose();
     scene.add(this.sky);
+    // from the sun's side, without shadows (the disc in the ambient lighting never cast any)
+    const glow = new DirectionalLight('#ffffff', SUN_DISC_LIGHT);
+    glow.position.copy(SUN_DIR);
+    scene.add(glow);
     scene.fog = new FogExp2(new Color('#a9c3da'), 0.000072);
 
     this.sun.castShadow = shadows;
