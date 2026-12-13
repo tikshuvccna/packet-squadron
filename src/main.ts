@@ -353,10 +353,22 @@ function begin(): void {
     enterWorld(step.id);
     return;
   }
+  // lessons and board games open straight from the menu: leaving them returns to the hangar, not to a flight
+  if (step.lesson) { openLesson(step); return; }
+  if (step.game && !isFlying(step.game)) { startGame(step.game); return; }
   enterWorld();
-  if (step.lesson) openLesson(step);
-  else if (step.game) startGame(step.game);
+  if (step.game) startGame(step.game);
 }
+
+/** Esc closes an open lesson or board game, like its "exit" button. */
+addEventListener('keydown', (e) => {
+  if (e.code !== 'Escape') return;
+  const btn = !$('lesson').hidden ? document.querySelector<HTMLButtonElement>('#lesson-panel .lexit')
+    : !$('arcade').hidden ? $('arcade-exit') as HTMLButtonElement : null;
+  if (!btn) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  btn.click();
+}, true);
 
 /** Things worth keeping across a reload of the page for another region. */
 function address(extra: Record<string, string>): string {
